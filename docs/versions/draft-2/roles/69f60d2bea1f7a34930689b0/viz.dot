@@ -1,0 +1,41 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69f60d92ea1f7a3493068a36 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Vocabulary Management";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69f60d92ea1f7a3493068a36";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69f60ddcea1f7a3493068ac1
+                                    
+                        }
+                    
+                    }
+                    
+            
+            subgraph cluster_role_69f60d2bea1f7a34930689b0 {label="Coordinator"; labelloc="b"; peripheries=0; role_69f60d2bea1f7a34930689b0};
+            role_69f60d2bea1f7a34930689b0 [image="organisation.png", peripheries=0, label="", URL="role_69f60d2bea1f7a34930689b0" ];
+    
+            capability_69f60ddcea1f7a3493068ac1 [ label="Manage Vocabularies", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69f60ddcea1f7a3493068ac1"]; 
+        }            
+        
+        role_69f60d2bea1f7a34930689b0 -> capability_69f60ddcea1f7a3493068ac1 [style="solid" taillabel="manages\lvocabular\les\l" ];}
+        

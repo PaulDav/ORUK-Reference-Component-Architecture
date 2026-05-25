@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconcile Service Data</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav aria-label="Breadcrumb" id="breadcrumb" hidden></nav>
+  <main class="page-content" id="main-content">
+    <h1 id="reconcile-service-data">Reconcile Service Data</h1>
+<p><strong>System:</strong> <a href="../../systems/69e77f642f9c85da4fb26bbd/index.html">Aggregator</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Combine and harmonise service data from multiple sources by deduplicating records, resolving inconsistencies, and aligning classifications to produce a consistent view.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="../../capabilities/69e780a72f9c85da4fb26c74/index.html">Stage Service Data</a></li>
+<li><em>can use</em> → <a href="../../capabilities/69f60e24ea1f7a3493068b50/index.html">Publish Vocabularies</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="../../participations/69e782432f9c85da4fb26da7/index.html">reconciles</a></li>
+</ul>
+<p><img src="../../capabilities/69e77fd92f9c85da4fb26c12/image.svg" alt="Reconcile Service Data" /></p>
+  </main>
+  <script>(function(){
+  var K='dsd_trail',pid="capabilities/69e77fd92f9c85da4fb26c12",ptitle="Reconcile Service Data",phref="capabilities/69e77fd92f9c85da4fb26c12/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol><li><a href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li><a href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li><span aria-current="page">'+h(ptitle)+'</span></li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

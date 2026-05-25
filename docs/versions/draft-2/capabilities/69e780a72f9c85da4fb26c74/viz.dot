@@ -1,0 +1,41 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69e77f642f9c85da4fb26bbd {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Aggregator";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69e77f642f9c85da4fb26bbd";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69e780a72f9c85da4fb26c74
+                                    
+                            capability_69e7a9be2f9c85da4fb27f14
+                                    
+                        }
+                    
+            capability_69e780a72f9c85da4fb26c74 [ label="Stage Service Data", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e780a72f9c85da4fb26c74"]; 
+            capability_69e7a9be2f9c85da4fb27f14 [ label="Retrieve Service Data", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e7a9be2f9c85da4fb27f14"]; 
+                    }
+                    
+        }            
+        
+        capability_69e780a72f9c85da4fb26c74 -> capability_69e7a9be2f9c85da4fb27f14 [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_69e7a9be2f9c85da4fb27f14 -> capability_69e780a72f9c85da4fb26c74 [style="invis"  weight=100];}
+        

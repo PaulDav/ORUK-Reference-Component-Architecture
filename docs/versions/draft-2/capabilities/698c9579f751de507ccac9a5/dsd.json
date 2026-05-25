@@ -1,0 +1,46 @@
+{
+    "name": "Expose ORUK Service Endpoints",
+    "description": "Provide standardised web methods for accessing service information, including retrieval of service collections and individual service records.",
+    "status": "in use",
+    "idSystem": "698c94aef751de507ccac96b",
+    "_id": "698c9579f751de507ccac9a5",
+    "createdAt": "2026-02-11T14:43:05.488Z",
+    "updatedAt": "2026-04-21T16:42:51.466Z",
+    "Dependencies": [
+        {
+            "idCapability": "698c93a2f751de507ccac936",
+            "type": "requires",
+            "_id": "698c95a9f751de507ccac9dd"
+        }
+    ],
+    "type": "Interface",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

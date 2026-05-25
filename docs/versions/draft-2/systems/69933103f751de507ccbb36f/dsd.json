@@ -1,0 +1,37 @@
+{
+    "name": "Service Finder",
+    "description": "A system that enables an enquirer to discover services by gathering inputs that may take the form of\n\n* explicit structured search queries\n* descriptions of a person’s situation and needs, interpreting those inputs as required\n\n... to then query one or more service sources, and present relevant results.\n\nAn enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.",
+    "status": "in use",
+    "_id": "69933103f751de507ccbb36f",
+    "createdAt": "2026-02-16T15:00:19.408Z",
+    "updatedAt": "2026-04-21T16:28:46.134Z",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web &amp; AI Publishing Interface</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css">
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <div class="govuk-width-container">
+    <nav aria-label="Breadcrumb" id="breadcrumb" class="govuk-breadcrumbs" hidden></nav>
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl" id="web-ai-publishing-interface">Web &amp; AI Publishing Interface</h1>
+<p class="govuk-body">A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.</p>
+<p class="govuk-body">It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="../../capabilities/69f617f0ea1f7a34930695a5/index.html" class="govuk-link">Expose MCP Server Interface</a></li>
+<li><a href="../../capabilities/69e78f482f9c85da4fb2731b/index.html" class="govuk-link">Publish Directory Index Page</a></li>
+<li><a href="../../capabilities/69e78e8d2f9c85da4fb272a8/index.html" class="govuk-link">Publish Service Landing Pages</a></li>
+<li><a href="../../capabilities/69e7ab842f9c85da4fb28314/index.html" class="govuk-link">Publish Structured Service Metadata</a></li>
+</ul>
+<p class="govuk-body"><img src="../../systems/69e794c02f9c85da4fb273c2/image.svg" alt="Web &amp; AI Publishing Interface"></p>
+
+    </main>
+  </div>
+  <script type="module">
+    import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.js';
+    initAll();
+  </script>
+  <script>(function(){
+  var K='dsd_trail',pid="systems/69e794c02f9c85da4fb273c2",ptitle="Web & AI Publishing Interface",phref="systems/69e794c02f9c85da4fb273c2/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li class="govuk-breadcrumbs__list-item" aria-current="page">'+h(ptitle)+'</li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

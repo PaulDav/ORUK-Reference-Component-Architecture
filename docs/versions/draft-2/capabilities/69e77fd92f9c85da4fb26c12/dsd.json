@@ -1,0 +1,51 @@
+{
+    "name": "Reconcile Service Data",
+    "description": "Combine and harmonise service data from multiple sources by deduplicating records, resolving inconsistencies, and aligning classifications to produce a consistent view.",
+    "type": "Activity",
+    "status": "in use",
+    "idSystem": "69e77f642f9c85da4fb26bbd",
+    "_id": "69e77fd92f9c85da4fb26c12",
+    "createdAt": "2026-04-21T13:47:05.485Z",
+    "updatedAt": "2026-05-02T14:56:39.595Z",
+    "Dependencies": [
+        {
+            "idCapability": "69e780a72f9c85da4fb26c74",
+            "type": "requires",
+            "_id": "69e782bc2f9c85da4fb26e10"
+        },
+        {
+            "idCapability": "69f60e24ea1f7a3493068b50",
+            "type": "can use",
+            "_id": "69f610a7ea1f7a3493068f90"
+        }
+    ],
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

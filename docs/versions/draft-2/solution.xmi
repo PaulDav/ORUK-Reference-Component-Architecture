@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701" xmlns:xmi="http://www.omg.org/spec/XMI/20110701">
+  <xmi:Documentation exporter="DSD" exporterVersion="1.0" exporterID="698c8f80f751de507ccac8d6"/>
+  
+  <!-- Package representing the Solution -->
+  <uml:Package xmi:type="uml:Package" xmi:id="package_698c8f80f751de507ccac8d6" name="ORUK Component Architecture">
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_69e781e12f9c85da4fb26d35" name="Aggregator"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_69f61433ea1f7a3493069228" name="Commissioner"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_69f60d2bea1f7a34930689b0" name="Coordinator"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_69ad6a49c3a89f06e19ff2aa" name="Enquirer"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_698c901cf751de507ccac8e0" name="Link Worker"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_698c9141f751de507ccac8fc" name="ORUK Publisher"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_698c909bf751de507ccac8ed" name="Person with Needs"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_69e786d52f9c85da4fb27127" name="Service Directory Curator"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_698c91a4f751de507ccac90d" name="Service Provider"/>
+    <packagedElement xmi:type="uml:Generalization" xmi:id="generalization_69e781e12f9c85da4fb26d35_698c9141f751de507ccac8fc" general="actor_698c9141f751de507ccac8fc" specific="actor_69e781e12f9c85da4fb26d35"/>
+    <packagedElement xmi:type="uml:Generalization" xmi:id="generalization_698c901cf751de507ccac8e0_69ad6a49c3a89f06e19ff2aa" general="actor_69ad6a49c3a89f06e19ff2aa" specific="actor_698c901cf751de507ccac8e0"/>
+    <packagedElement xmi:type="uml:Generalization" xmi:id="generalization_698c909bf751de507ccac8ed_69ad6a49c3a89f06e19ff2aa" general="actor_69ad6a49c3a89f06e19ff2aa" specific="actor_698c909bf751de507ccac8ed"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69e77f642f9c85da4fb26bbd" name="Aggregator">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that retrieves service information from one or more ORUK-compliant publishers, stages that information, and reconciles it to produce a consistent, combined view across multiple sources.
+
+It supports activities such as deduplication, normalisation, and alignment to common classifications, but does not own the authoritative service records or define the original publication of those records.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69933f19f751de507ccbb675" name="Service Directory">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme).
+
+It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69933103f751de507ccbb36f" name="Service Finder">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that enables an enquirer to discover services by gathering inputs that may take the form of
+
+* explicit structured search queries
+* descriptions of a person’s situation and needs, interpreting those inputs as required
+
+... to then query one or more service sources, and present relevant results.
+
+An enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69f6129aea1f7a349306903c" name="Service Insight &amp; Analysis">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that analyses service information across one or more Service Directories, Publishers, or Aggregators to derive insights about service provision, coverage, demand, and gaps within a defined locality or scope.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_698c94aef751de507ccac96b" name="Service Publisher">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that transforms service information into ORUK-compliant representations and exposes interoperable web methods for retrieving that information.
+
+It enables consistent, standardised publication of service data for reuse across multiple directories and systems. It may source service information from one or more Service Directories or other content stores, but does not own the authoritative service records.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69f60d92ea1f7a3493068a36" name="Vocabulary Management">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that manages and publishes controlled vocabularies used to classify service information across multiple Service Directories.
+
+It supports version control, distribution, and change notification for vocabularies so that directories, publishers, finders, and aggregators can apply and interpret classifications consistently.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="system_69e794c02f9c85da4fb273c2" name="Web &amp; AI Publishing Interface">
+      <ownedComment xmi:type="uml:Comment">
+        <body>A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.
+
+It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f6130cea1f7a34930690d9" name="Analyse Service Provision" subject="system_69f6129aea1f7a349306903c">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Analyse service data to understand the distribution, types, and characteristics of services across a locality or domain.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69934310f751de507ccbb8e5" name="Assure Service Information" subject="system_69933f19f751de507ccbb675">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Verify and maintain the quality of service information, including its accuracy, completeness, timeliness, and suitability for publication.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_699343f5f751de507ccbb9c5" name="Classify Service Information" subject="system_69933f19f751de507ccbb675">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Assign classifications, categories, or tags to service records to support consistent organisation, filtering, and discovery.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f617f0ea1f7a34930695a5" name="Expose MCP Server Interface" subject="system_69e794c02f9c85da4fb273c2">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Provide a Model Context Protocol interface that allows authorised AI agents or applications to retrieve service information, directory metadata, and related structured resources in a controlled, machine-actionable form.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_698c9579f751de507ccac9a5" name="Expose ORUK Service Endpoints" subject="system_698c94aef751de507ccac96b">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Provide standardised web methods for accessing service information, including retrieval of service collections and individual service records.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_6993397cf751de507ccbb4e9" name="Gather Enquiry Input" subject="system_69933103f751de507ccbb36f">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Collect input from an enquirer describing their needs, which may be expressed as structured search criteria or as a description of a person’s situation.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_6993426cf751de507ccbb85d" name="Gather Service Information" subject="system_69933f19f751de507ccbb675">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Obtain service information from service providers or other sources through communication, submission, or import, for inclusion in the directory.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e7ae0b2f9c85da4fb285ba" name="Interpret Enquiry" subject="system_69933103f751de507ccbb36f">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Interpret the enquirer’s input to identify relevant search criteria, classifications, or filters that can be used to match services.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69933f72f751de507ccbb6ae" name="Manage Service Information" subject="system_69933f19f751de507ccbb675">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Create, update, and maintain service records as a coherent and curated set, ensuring that service information remains accurate, complete, and relevant for its defined scope.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f60ddcea1f7a3493068ac1" name="Manage Vocabularies" subject="system_69f60d92ea1f7a3493068a36">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Create, update, version, and retire controlled vocabularies used to classify service information.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f60e6aea1f7a3493068be3" name="Notify Vocabulary Changes" subject="system_69f60d92ea1f7a3493068a36">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Alert subscribing organisations and systems when vocabularies are created, changed, deprecated, or withdrawn.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69933c72f751de507ccbb5fb" name="Present Service Results" subject="system_69933103f751de507ccbb36f">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Present matching services to the enquirer in a clear and usable form to support understanding, comparison, and referral.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f613abea1f7a349306917e" name="Produce Decision Support Insights" subject="system_69f6129aea1f7a349306903c">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Present insights in a form suitable for commissioners and planners, such as reports, dashboards, or data extracts.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_6993318cf751de507ccbb395" name="Provide Service Discovery" subject="system_69933103f751de507ccbb36f">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Coordinate the end-to-end process of gathering an enquirer’s input, interpreting that input, retrieving matching services, and presenting results to support service discovery.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e784132f9c85da4fb26eef" name="Provide Service Retrieval" subject="system_698c94aef751de507ccac96b">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Respond to requests for service information by retrieving and returning ORUK-compliant representations based on the exposed endpoints.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e78f482f9c85da4fb2731b" name="Publish Directory Index Page" subject="system_69e794c02f9c85da4fb273c2">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Publish a publicly accessible entry point to the directory that presents directory-level information and supports discovery of the services it contains.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e78e8d2f9c85da4fb272a8" name="Publish Service Landing Pages" subject="system_69e794c02f9c85da4fb273c2">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Publish publicly accessible pages for individual services that present service information in a stable, human-readable form suitable for linking, discovery, and referral.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e7ab842f9c85da4fb28314" name="Publish Structured Service Metadata" subject="system_69e794c02f9c85da4fb273c2">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Publish structured representations of directory and service information to support machine interpretation, indexing, and reuse by search engines, applications, and AI systems.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69f60e24ea1f7a3493068b50" name="Publish Vocabularies" subject="system_69f60d92ea1f7a3493068a36">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Make controlled vocabularies available to organisations and systems that need to classify, validate, search, aggregate, or interpret service information.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e77fd92f9c85da4fb26c12" name="Reconcile Service Data" subject="system_69e77f642f9c85da4fb26bbd">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Combine and harmonise service data from multiple sources by deduplicating records, resolving inconsistencies, and aligning classifications to produce a consistent view.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69933aeff751de507ccbb56b" name="Retrieve Matching Services" subject="system_69933103f751de507ccbb36f">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Query one or more service sources to retrieve services that match the interpreted enquiry.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e7a9be2f9c85da4fb27f14" name="Retrieve Service Data" subject="system_69e77f642f9c85da4fb26bbd">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Retrieve service information from one or more ORUK-compliant publishers using standard interfaces.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69e780a72f9c85da4fb26c74" name="Stage Service Data" subject="system_69e77f642f9c85da4fb26bbd">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Store retrieved service data in a controlled environment to support processing, reconciliation, and reuse.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_69933fb4f751de507ccbb6ea" name="Store Service Data" subject="system_69933f19f751de507ccbb675">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Persist service records, including their attributes, classifications, and relationships, in a structured form that supports retrieval, update, and reuse.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="usecase_698c93a2f751de507ccac936" name="Transform Service Data to ORUK" subject="system_698c94aef751de507ccac96b">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Transform service information from one or more source systems into ORUK-compliant representations suitable for interoperable publication.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_69e787262f9c85da4fb27198" name="manages">
+      <memberEnd xmi:idref="end1_69e787262f9c85da4fb27198"/>
+      <memberEnd xmi:idref="end2_69e787262f9c85da4fb27198"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_69e787262f9c85da4fb27198" type="actor_69e786d52f9c85da4fb27127" association="association_69e787262f9c85da4fb27198"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_69e787262f9c85da4fb27198" type="usecase_69933f72f751de507ccbb6ae" association="association_69e787262f9c85da4fb27198"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_69f60fb3ea1f7a3493068e4b" name="manages vocabularies">
+      <memberEnd xmi:idref="end1_69f60fb3ea1f7a3493068e4b"/>
+      <memberEnd xmi:idref="end2_69f60fb3ea1f7a3493068e4b"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_69f60fb3ea1f7a3493068e4b" type="actor_69f60d2bea1f7a34930689b0" association="association_69f60fb3ea1f7a3493068e4b"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_69f60fb3ea1f7a3493068e4b" type="usecase_69f60ddcea1f7a3493068ac1" association="association_69f60fb3ea1f7a3493068e4b"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_698c93d8f751de507ccac952" name="publishes service data through">
+      <memberEnd xmi:idref="end1_698c93d8f751de507ccac952"/>
+      <memberEnd xmi:idref="end2_698c93d8f751de507ccac952"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_698c93d8f751de507ccac952" type="actor_698c9141f751de507ccac8fc" association="association_698c93d8f751de507ccac952"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_698c93d8f751de507ccac952" type="usecase_69e784132f9c85da4fb26eef" association="association_698c93d8f751de507ccac952"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_69e782432f9c85da4fb26da7" name="reconciles">
+      <memberEnd xmi:idref="end1_69e782432f9c85da4fb26da7"/>
+      <memberEnd xmi:idref="end2_69e782432f9c85da4fb26da7"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_69e782432f9c85da4fb26da7" type="actor_69e781e12f9c85da4fb26d35" association="association_69e782432f9c85da4fb26da7"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_69e782432f9c85da4fb26da7" type="usecase_69e77fd92f9c85da4fb26c12" association="association_69e782432f9c85da4fb26da7"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_6993436df751de507ccbb97a" name="supplies service information">
+      <memberEnd xmi:idref="end1_6993436df751de507ccbb97a"/>
+      <memberEnd xmi:idref="end2_6993436df751de507ccbb97a"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_6993436df751de507ccbb97a" type="actor_698c91a4f751de507ccac90d" association="association_6993436df751de507ccbb97a"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_6993436df751de507ccbb97a" type="usecase_6993426cf751de507ccbb85d" association="association_6993436df751de507ccbb97a"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_699339e4f751de507ccbb53e" name="uses">
+      <memberEnd xmi:idref="end1_699339e4f751de507ccbb53e"/>
+      <memberEnd xmi:idref="end2_699339e4f751de507ccbb53e"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_699339e4f751de507ccbb53e" type="actor_69ad6a49c3a89f06e19ff2aa" association="association_699339e4f751de507ccbb53e"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_699339e4f751de507ccbb53e" type="usecase_6993318cf751de507ccbb395" association="association_699339e4f751de507ccbb53e"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="association_69f61471ea1f7a34930692cf" name="uses insights">
+      <memberEnd xmi:idref="end1_69f61471ea1f7a34930692cf"/>
+      <memberEnd xmi:idref="end2_69f61471ea1f7a34930692cf"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end1_69f61471ea1f7a34930692cf" type="actor_69f61433ea1f7a3493069228" association="association_69f61471ea1f7a34930692cf"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="end2_69f61471ea1f7a34930692cf" type="usecase_69f613abea1f7a349306917e" association="association_69f61471ea1f7a34930692cf"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69f6156fea1f7a349306938e" addition="usecase_698c93a2f751de507ccac936" includingCase="usecase_69f6130cea1f7a34930690d9">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Extend" xmi:id="dependency_69f61005ea1f7a3493068ee9" addition="usecase_69f60e24ea1f7a3493068b50" includingCase="usecase_699343f5f751de507ccbb9c5">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: can use</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69f617f0ea1f7a34930695a6" addition="usecase_69e7ab842f9c85da4fb28314" includingCase="usecase_69f617f0ea1f7a34930695a5">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_698c95a9f751de507ccac9dd" addition="usecase_698c93a2f751de507ccac936" includingCase="usecase_698c9579f751de507ccac9a5">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69933fe8f751de507ccbb727" addition="usecase_69933fb4f751de507ccbb6ea" includingCase="usecase_69933f72f751de507ccbb6ae">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_699342b6f751de507ccbb89f" addition="usecase_6993426cf751de507ccbb85d" includingCase="usecase_69933f72f751de507ccbb6ae">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_6993432bf751de507ccbb92e" addition="usecase_69934310f751de507ccbb8e5" includingCase="usecase_69933f72f751de507ccbb6ae">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69934442f751de507ccbba15" addition="usecase_699343f5f751de507ccbb9c5" includingCase="usecase_69933f72f751de507ccbb6ae">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69f60f1bea1f7a3493068d14" addition="usecase_69f60ddcea1f7a3493068ac1" includingCase="usecase_69f60e6aea1f7a3493068be3">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69f613abea1f7a349306917f" addition="usecase_69f6130cea1f7a34930690d9" includingCase="usecase_69f613abea1f7a349306917e">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_699339a6f751de507ccbb510" addition="usecase_6993397cf751de507ccbb4e9" includingCase="usecase_6993318cf751de507ccbb395">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69933cb5f751de507ccbb638" addition="usecase_69e7ae0b2f9c85da4fb285ba" includingCase="usecase_6993318cf751de507ccbb395">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e7aeaa2f9c85da4fb28659" addition="usecase_69933aeff751de507ccbb56b" includingCase="usecase_6993318cf751de507ccbb395">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e7aeaa2f9c85da4fb2865a" addition="usecase_69933c72f751de507ccbb5fb" includingCase="usecase_6993318cf751de507ccbb395">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e784342f9c85da4fb26f56" addition="usecase_698c9579f751de507ccac9a5" includingCase="usecase_69e784132f9c85da4fb26eef">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Extend" xmi:id="dependency_69e7ac2a2f9c85da4fb28425" addition="usecase_69e7ab842f9c85da4fb28314" includingCase="usecase_69e78f482f9c85da4fb2731b">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: can use</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e7959b2f9c85da4fb27525" addition="usecase_69e7ab842f9c85da4fb28314" includingCase="usecase_69e78e8d2f9c85da4fb272a8">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e796012f9c85da4fb275a7" addition="usecase_698c93a2f751de507ccac936" includingCase="usecase_69e78e8d2f9c85da4fb272a8">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69f60ef3ea1f7a3493068c79" addition="usecase_69f60ddcea1f7a3493068ac1" includingCase="usecase_69f60e24ea1f7a3493068b50">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e782bc2f9c85da4fb26e10" addition="usecase_69e780a72f9c85da4fb26c74" includingCase="usecase_69e77fd92f9c85da4fb26c12">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Extend" xmi:id="dependency_69f610a7ea1f7a3493068f90" addition="usecase_69f60e24ea1f7a3493068b50" includingCase="usecase_69e77fd92f9c85da4fb26c12">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: can use</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69933b08f751de507ccbb595" addition="usecase_698c9579f751de507ccac9a5" includingCase="usecase_69933aeff751de507ccbb56b">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: calls</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e7aa7f2f9c85da4fb28190" addition="usecase_698c9579f751de507ccac9a5" includingCase="usecase_69e7a9be2f9c85da4fb27f14">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: calls</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Include" xmi:id="dependency_69e7aa6f2f9c85da4fb28110" addition="usecase_69e7a9be2f9c85da4fb27f14" includingCase="usecase_69e780a72f9c85da4fb26c74">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: requires</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Extend" xmi:id="dependency_6993420af751de507ccbb81b" addition="usecase_69933fb4f751de507ccbb6ea" includingCase="usecase_698c93a2f751de507ccac936">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: can use</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Extend" xmi:id="dependency_69e785dc2f9c85da4fb2704a" addition="usecase_69e780a72f9c85da4fb26c74" includingCase="usecase_698c93a2f751de507ccac936">
+      <ownedComment xmi:type="uml:Comment">
+        <body>Type: can use</body>
+      </ownedComment>
+    </packagedElement>
+  </uml:Package>
+</xmi:XMI>

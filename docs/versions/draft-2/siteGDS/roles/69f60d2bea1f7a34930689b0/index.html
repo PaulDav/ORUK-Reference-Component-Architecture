@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css">
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <div class="govuk-width-container">
+    <nav aria-label="Breadcrumb" id="breadcrumb" class="govuk-breadcrumbs" hidden></nav>
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl" id="coordinator">Coordinator</h1>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation that coordinates the alignment of standards, vocabularies, and practices across multiple Service Publishers and Service Directories to ensure that service information can be consistently published, discovered, and aggregated.</p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="../../participations/69f60fb3ea1f7a3493068e4b/index.html" class="govuk-link">manages vocabularies</a></li>
+</ul>
+<p class="govuk-body"><img src="../../roles/69f60d2bea1f7a34930689b0/image.svg" alt="Coordinator"></p>
+
+    </main>
+  </div>
+  <script type="module">
+    import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.js';
+    initAll();
+  </script>
+  <script>(function(){
+  var K='dsd_trail',pid="roles/69f60d2bea1f7a34930689b0",ptitle="Coordinator",phref="roles/69f60d2bea1f7a34930689b0/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li class="govuk-breadcrumbs__list-item" aria-current="page">'+h(ptitle)+'</li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

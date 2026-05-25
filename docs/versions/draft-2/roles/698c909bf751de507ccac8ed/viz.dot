@@ -1,0 +1,27 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+            
+            subgraph cluster_role_698c909bf751de507ccac8ed {label="Person with Needs"; labelloc="b"; peripheries=0; role_698c909bf751de507ccac8ed};
+            role_698c909bf751de507ccac8ed [image="human.png", peripheries=0, label="", URL="role_698c909bf751de507ccac8ed" ];
+    
+            
+            subgraph cluster_role_69ad6a49c3a89f06e19ff2aa {label="Enquirer"; labelloc="b"; peripheries=0; role_69ad6a49c3a89f06e19ff2aa};
+            role_69ad6a49c3a89f06e19ff2aa [image="human.png", peripheries=0, label="", URL="role_69ad6a49c3a89f06e19ff2aa" ];
+    
+        }            
+        
+        role_698c909bf751de507ccac8ed -> role_69ad6a49c3a89f06e19ff2aa [style="dashed"  color=purple];}
+        

@@ -1,0 +1,41 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69933f19f751de507ccbb675 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Directory";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69933f19f751de507ccbb675";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69933f72f751de507ccbb6ae
+                                    
+                        }
+                    
+                    }
+                    
+            
+            subgraph cluster_role_69e786d52f9c85da4fb27127 {label="Service Directory Curator"; labelloc="b"; peripheries=0; role_69e786d52f9c85da4fb27127};
+            role_69e786d52f9c85da4fb27127 [image="organisation.png", peripheries=0, label="", URL="role_69e786d52f9c85da4fb27127" ];
+    
+            capability_69933f72f751de507ccbb6ae [ label="Manage Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69933f72f751de507ccbb6ae"]; 
+        }            
+        
+        role_69e786d52f9c85da4fb27127 -> capability_69933f72f751de507ccbb6ae [style="solid" taillabel="manages\l" ];}
+        

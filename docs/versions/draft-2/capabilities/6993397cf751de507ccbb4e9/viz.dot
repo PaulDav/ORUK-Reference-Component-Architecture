@@ -1,0 +1,36 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69933103f751de507ccbb36f {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Finder";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69933103f751de507ccbb36f";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_6993397cf751de507ccbb4e9
+                                    
+                        }
+                    
+            capability_6993397cf751de507ccbb4e9 [ label="Gather Enquiry Input", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_6993397cf751de507ccbb4e9"]; 
+                    }
+                    
+        }            
+        }
+        

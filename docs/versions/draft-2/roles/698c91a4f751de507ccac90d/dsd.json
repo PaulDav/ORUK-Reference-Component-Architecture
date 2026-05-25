@@ -1,0 +1,38 @@
+{
+    "name": "Service Provider",
+    "description": "An organisation that delivers one or more services that may be described, classified, and included in a Service Directory.",
+    "status": "in use",
+    "type": "organisation",
+    "_id": "698c91a4f751de507ccac90d",
+    "createdAt": "2026-02-11T14:26:44.465Z",
+    "updatedAt": "2026-04-22T13:17:48.964Z",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

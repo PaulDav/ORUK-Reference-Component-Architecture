@@ -1,0 +1,37 @@
+{
+    "name": "Web & AI Publishing Interface",
+    "description": "A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.\n\nIt provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.",
+    "status": "in use",
+    "_id": "69e794c02f9c85da4fb273c2",
+    "createdAt": "2026-04-21T15:16:16.124Z",
+    "updatedAt": "2026-04-21T16:29:56.993Z",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

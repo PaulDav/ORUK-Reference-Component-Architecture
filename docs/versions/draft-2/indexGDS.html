@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORUK Component Architecture</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css">
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl" id="solution-oruk-component-architecture">solution: ORUK Component Architecture</h1>
+<blockquote class="govuk-inset-text govuk-!-margin-left-0">
+<h2 class="govuk-heading-l" id="version-draft-2">Version: draft 2</h2>
+<p class="govuk-body"><em>Created: 3 May 2026</em></p>
+<p class="govuk-body">For presentation to GMCA for ORUK Pilots.</p>
+</blockquote>
+<p class="govuk-body"><img src="./image.svg" alt="ORUK Component Architecture"></p>
+<h2 class="govuk-heading-l" id="renditions">Renditions</h2>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header">Format</th>
+<th class="govuk-table__header">Link</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Graphviz DOT</td>
+<td class="govuk-table__cell"><a href="./viz.dot" class="govuk-link">viz.dot</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">XMI (UML)</td>
+<td class="govuk-table__cell"><a href="./solution.xmi" class="govuk-link">solution.xmi</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">DSD JSON</td>
+<td class="govuk-table__cell"><a href="./dsd.json" class="govuk-link">dsd.json</a></td>
+</tr>
+</tbody>
+</table>
+<h2 class="govuk-heading-l" id="index">Index</h2>
+<h3 class="govuk-heading-m" id="systems">Systems</h3>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header">System</th>
+<th class="govuk-table__header">Description</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#aggregator" class="govuk-link">Aggregator</a></td>
+<td class="govuk-table__cell">A system that retrieves service information from one or more ORUK-compliant publishers, stages that information, and reconciles it to produce a consistent, combined view across multiple sources. It supports activities such as deduplication, normalisation, and alignment to common classifications, but does not own the authoritative service records or define the original publication of those records.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-directory" class="govuk-link">Service Directory</a></td>
+<td class="govuk-table__cell">A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme). It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-finder" class="govuk-link">Service Finder</a></td>
+<td class="govuk-table__cell">A system that enables an enquirer to discover services by gathering inputs that may take the form of explicit structured search queries descriptions of a person’s situation and needs, interpreting those inputs as required … to then query one or more service sources, and present relevant results. An enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-insight-analysis" class="govuk-link">Service Insight &amp; Analysis</a></td>
+<td class="govuk-table__cell">A system that analyses service information across one or more Service Directories, Publishers, or Aggregators to derive insights about service provision, coverage, demand, and gaps within a defined locality or scope.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-publisher" class="govuk-link">Service Publisher</a></td>
+<td class="govuk-table__cell">A system that transforms service information into ORUK-compliant representations and exposes interoperable web methods for retrieving that information. It enables consistent, standardised publication of service data for reuse across multiple directories and systems. It may source service information from one or more Service Directories or other content stores, but does not own the authoritative service records.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#vocabulary-management" class="govuk-link">Vocabulary Management</a></td>
+<td class="govuk-table__cell">A system that manages and publishes controlled vocabularies used to classify service information across multiple Service Directories. It supports version control, distribution, and change notification for vocabularies so that directories, publishers, finders, and aggregators can apply and interpret classifications consistently.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#web-ai-publishing-interface" class="govuk-link">Web &amp; AI Publishing Interface</a></td>
+<td class="govuk-table__cell">A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation. It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</td>
+</tr>
+</tbody>
+</table>
+<h3 class="govuk-heading-m" id="roles">Roles</h3>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header">Role</th>
+<th class="govuk-table__header">Type</th>
+<th class="govuk-table__header">Description</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#aggregator" class="govuk-link">Aggregator</a></td>
+<td class="govuk-table__cell">organisation</td>
+<td class="govuk-table__cell">An organisation that retrieves service information from multiple ORUK Publishers and reconciles it to produce a combined view for reuse or further publication.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#commissioner" class="govuk-link">Commissioner</a></td>
+<td class="govuk-table__cell">human</td>
+<td class="govuk-table__cell">A person who is responsible for planning, funding, or arranging services based on identified needs, priorities, and available provision.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#coordinator" class="govuk-link">Coordinator</a></td>
+<td class="govuk-table__cell">organisation</td>
+<td class="govuk-table__cell">An organisation that coordinates the alignment of standards, vocabularies, and practices across multiple Service Publishers and Service Directories to ensure that service information can be consistently published, discovered, and aggregated.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#enquirer" class="govuk-link">Enquirer</a></td>
+<td class="govuk-table__cell">human</td>
+<td class="govuk-table__cell">A person who seeks to discover services relevant to a set of needs, either for themselves or on behalf of another person.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#link-worker" class="govuk-link">Link Worker</a></td>
+<td class="govuk-table__cell">human</td>
+<td class="govuk-table__cell">A front-line professional who helps a person to identify needs and discover services that may be relevant to them.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#oruk-publisher" class="govuk-link">ORUK Publisher</a></td>
+<td class="govuk-table__cell">organisation</td>
+<td class="govuk-table__cell">An organisation that makes service information available through ORUK-compliant interfaces for reuse by other directories and systems.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#person-with-needs" class="govuk-link">Person with Needs</a></td>
+<td class="govuk-table__cell">human</td>
+<td class="govuk-table__cell">A person who seeks to discover services relevant to their own situation, circumstances, or needs.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-directory-curator" class="govuk-link">Service Directory Curator</a></td>
+<td class="govuk-table__cell">organisation</td>
+<td class="govuk-table__cell">An organisation responsible for managing the quality, completeness, and relevance of service records within a Service Directory.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#service-provider" class="govuk-link">Service Provider</a></td>
+<td class="govuk-table__cell">organisation</td>
+<td class="govuk-table__cell">An organisation that delivers one or more services that may be described, classified, and included in a Service Directory.</td>
+</tr>
+</tbody>
+</table>
+<h3 class="govuk-heading-m" id="capabilities">Capabilities</h3>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header">Capability</th>
+<th class="govuk-table__header">System</th>
+<th class="govuk-table__header">Type</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#analyse-service-provision" class="govuk-link">Analyse Service Provision</a></td>
+<td class="govuk-table__cell">Service Insight &amp; Analysis</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#assure-service-information" class="govuk-link">Assure Service Information</a></td>
+<td class="govuk-table__cell">Service Directory</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#classify-service-information" class="govuk-link">Classify Service Information</a></td>
+<td class="govuk-table__cell">Service Directory</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#expose-mcp-server-interface" class="govuk-link">Expose MCP Server Interface</a></td>
+<td class="govuk-table__cell">Web &amp; AI Publishing Interface</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></td>
+<td class="govuk-table__cell">Service Publisher</td>
+<td class="govuk-table__cell">Interface</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#gather-enquiry-input" class="govuk-link">Gather Enquiry Input</a></td>
+<td class="govuk-table__cell">Service Finder</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#gather-service-information" class="govuk-link">Gather Service Information</a></td>
+<td class="govuk-table__cell">Service Directory</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#interpret-enquiry" class="govuk-link">Interpret Enquiry</a></td>
+<td class="govuk-table__cell">Service Finder</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></td>
+<td class="govuk-table__cell">Service Directory</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#manage-vocabularies" class="govuk-link">Manage Vocabularies</a></td>
+<td class="govuk-table__cell">Vocabulary Management</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#notify-vocabulary-changes" class="govuk-link">Notify Vocabulary Changes</a></td>
+<td class="govuk-table__cell">Vocabulary Management</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#present-service-results" class="govuk-link">Present Service Results</a></td>
+<td class="govuk-table__cell">Service Finder</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#produce-decision-support-insights" class="govuk-link">Produce Decision Support Insights</a></td>
+<td class="govuk-table__cell">Service Insight &amp; Analysis</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></td>
+<td class="govuk-table__cell">Service Finder</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#provide-service-retrieval" class="govuk-link">Provide Service Retrieval</a></td>
+<td class="govuk-table__cell">Service Publisher</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#publish-directory-index-page" class="govuk-link">Publish Directory Index Page</a></td>
+<td class="govuk-table__cell">Web &amp; AI Publishing Interface</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#publish-service-landing-pages" class="govuk-link">Publish Service Landing Pages</a></td>
+<td class="govuk-table__cell">Web &amp; AI Publishing Interface</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#publish-structured-service-metadata" class="govuk-link">Publish Structured Service Metadata</a></td>
+<td class="govuk-table__cell">Web &amp; AI Publishing Interface</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#publish-vocabularies" class="govuk-link">Publish Vocabularies</a></td>
+<td class="govuk-table__cell">Vocabulary Management</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#reconcile-service-data" class="govuk-link">Reconcile Service Data</a></td>
+<td class="govuk-table__cell">Aggregator</td>
+<td class="govuk-table__cell">Activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#retrieve-matching-services" class="govuk-link">Retrieve Matching Services</a></td>
+<td class="govuk-table__cell">Service Finder</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#retrieve-service-data" class="govuk-link">Retrieve Service Data</a></td>
+<td class="govuk-table__cell">Aggregator</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#stage-service-data" class="govuk-link">Stage Service Data</a></td>
+<td class="govuk-table__cell">Aggregator</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#store-service-data" class="govuk-link">Store Service Data</a></td>
+<td class="govuk-table__cell">Service Directory</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></td>
+<td class="govuk-table__cell">Service Publisher</td>
+<td class="govuk-table__cell">Digital</td>
+</tr>
+</tbody>
+</table>
+<h3 class="govuk-heading-m" id="participations">Participations</h3>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header">Participation</th>
+<th class="govuk-table__header">Role</th>
+<th class="govuk-table__header">Capability</th>
+<th class="govuk-table__header">Type</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#manages" class="govuk-link">manages</a></td>
+<td class="govuk-table__cell">Service Directory Curator</td>
+<td class="govuk-table__cell">Manage Service Information</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#manages-vocabularies" class="govuk-link">manages vocabularies</a></td>
+<td class="govuk-table__cell">Coordinator</td>
+<td class="govuk-table__cell">Manage Vocabularies</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#publishes-service-data-through" class="govuk-link">publishes service data through</a></td>
+<td class="govuk-table__cell">ORUK Publisher</td>
+<td class="govuk-table__cell">Provide Service Retrieval</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#reconciles" class="govuk-link">reconciles</a></td>
+<td class="govuk-table__cell">Aggregator</td>
+<td class="govuk-table__cell">Reconcile Service Data</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#supplies-service-information" class="govuk-link">supplies service information</a></td>
+<td class="govuk-table__cell">Service Provider</td>
+<td class="govuk-table__cell">Gather Service Information</td>
+<td class="govuk-table__cell">communication</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#uses" class="govuk-link">uses</a></td>
+<td class="govuk-table__cell">Enquirer</td>
+<td class="govuk-table__cell">Provide Service Discovery</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell"><a href="#uses-insights" class="govuk-link">uses insights</a></td>
+<td class="govuk-table__cell">Commissioner</td>
+<td class="govuk-table__cell">Produce Decision Support Insights</td>
+<td class="govuk-table__cell">initiation</td>
+</tr>
+</tbody>
+</table>
+<h2 class="govuk-heading-l" id="systems-1">Systems</h2>
+<h3 class="govuk-heading-m" id="aggregator">Aggregator</h3>
+<p class="govuk-body">A system that retrieves service information from one or more ORUK-compliant publishers, stages that information, and reconciles it to produce a consistent, combined view across multiple sources.</p>
+<p class="govuk-body">It supports activities such as deduplication, normalisation, and alignment to common classifications, but does not own the authoritative service records or define the original publication of those records.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#reconcile-service-data" class="govuk-link">Reconcile Service Data</a></li>
+<li><a href="#retrieve-service-data" class="govuk-link">Retrieve Service Data</a></li>
+<li><a href="#stage-service-data" class="govuk-link">Stage Service Data</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#reconciles" class="govuk-link">reconciles</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69e77f642f9c85da4fb26bbd/image.svg" alt="Aggregator"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="service-directory">Service Directory</h3>
+<p class="govuk-body">A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme).</p>
+<p class="govuk-body">It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#assure-service-information" class="govuk-link">Assure Service Information</a></li>
+<li><a href="#classify-service-information" class="govuk-link">Classify Service Information</a></li>
+<li><a href="#gather-service-information" class="govuk-link">Gather Service Information</a></li>
+<li><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></li>
+<li><a href="#store-service-data" class="govuk-link">Store Service Data</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages" class="govuk-link">manages</a></li>
+<li><a href="#supplies-service-information" class="govuk-link">supplies service information</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69933f19f751de507ccbb675/image.svg" alt="Service Directory"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="service-finder">Service Finder</h3>
+<p class="govuk-body">A system that enables an enquirer to discover services by gathering inputs that may take the form of</p>
+<ul class="govuk-list govuk-list--bullet">
+<li>explicit structured search queries</li>
+<li>descriptions of a person’s situation and needs, interpreting those inputs as required</li>
+</ul>
+<p class="govuk-body">... to then query one or more service sources, and present relevant results.</p>
+<p class="govuk-body">An enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#gather-enquiry-input" class="govuk-link">Gather Enquiry Input</a></li>
+<li><a href="#interpret-enquiry" class="govuk-link">Interpret Enquiry</a></li>
+<li><a href="#present-service-results" class="govuk-link">Present Service Results</a></li>
+<li><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></li>
+<li><a href="#retrieve-matching-services" class="govuk-link">Retrieve Matching Services</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses" class="govuk-link">uses</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69933103f751de507ccbb36f/image.svg" alt="Service Finder"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="service-insight-analysis">Service Insight &amp; Analysis</h3>
+<p class="govuk-body">A system that analyses service information across one or more Service Directories, Publishers, or Aggregators to derive insights about service provision, coverage, demand, and gaps within a defined locality or scope.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#analyse-service-provision" class="govuk-link">Analyse Service Provision</a></li>
+<li><a href="#produce-decision-support-insights" class="govuk-link">Produce Decision Support Insights</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses-insights" class="govuk-link">uses insights</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69f6129aea1f7a349306903c/image.svg" alt="Service Insight &amp; Analysis"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="service-publisher">Service Publisher</h3>
+<p class="govuk-body">A system that transforms service information into ORUK-compliant representations and exposes interoperable web methods for retrieving that information.</p>
+<p class="govuk-body">It enables consistent, standardised publication of service data for reuse across multiple directories and systems. It may source service information from one or more Service Directories or other content stores, but does not own the authoritative service records.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></li>
+<li><a href="#provide-service-retrieval" class="govuk-link">Provide Service Retrieval</a></li>
+<li><a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#publishes-service-data-through" class="govuk-link">publishes service data through</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/698c94aef751de507ccac96b/image.svg" alt="Service Publisher"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="vocabulary-management">Vocabulary Management</h3>
+<p class="govuk-body">A system that manages and publishes controlled vocabularies used to classify service information across multiple Service Directories.</p>
+<p class="govuk-body">It supports version control, distribution, and change notification for vocabularies so that directories, publishers, finders, and aggregators can apply and interpret classifications consistently.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manage-vocabularies" class="govuk-link">Manage Vocabularies</a></li>
+<li><a href="#notify-vocabulary-changes" class="govuk-link">Notify Vocabulary Changes</a></li>
+<li><a href="#publish-vocabularies" class="govuk-link">Publish Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages-vocabularies" class="govuk-link">manages vocabularies</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69f60d92ea1f7a3493068a36/image.svg" alt="Vocabulary Management"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="web-ai-publishing-interface">Web &amp; AI Publishing Interface</h3>
+<p class="govuk-body">A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.</p>
+<p class="govuk-body">It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</p>
+<p class="govuk-body"><strong>Capabilities:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#expose-mcp-server-interface" class="govuk-link">Expose MCP Server Interface</a></li>
+<li><a href="#publish-directory-index-page" class="govuk-link">Publish Directory Index Page</a></li>
+<li><a href="#publish-service-landing-pages" class="govuk-link">Publish Service Landing Pages</a></li>
+<li><a href="#publish-structured-service-metadata" class="govuk-link">Publish Structured Service Metadata</a></li>
+</ul>
+<p class="govuk-body"><img src="./systems/69e794c02f9c85da4fb273c2/image.svg" alt="Web &amp; AI Publishing Interface"></p>
+<h2 class="govuk-heading-l" id="roles-1">Roles</h2>
+<h3 class="govuk-heading-m" id="organisation-roles">Organisation Roles</h3>
+<h4 class="govuk-heading-s" id="aggregator-1">Aggregator</h4>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation that retrieves service information from multiple ORUK Publishers and reconciles it to produce a combined view for reuse or further publication.</p>
+<p class="govuk-body"><em>Specialises: <a href="#oruk-publisher" class="govuk-link">ORUK Publisher</a></em></p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#reconciles" class="govuk-link">reconciles</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/69e781e12f9c85da4fb26d35/image.svg" alt="Aggregator"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="coordinator">Coordinator</h4>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation that coordinates the alignment of standards, vocabularies, and practices across multiple Service Publishers and Service Directories to ensure that service information can be consistently published, discovered, and aggregated.</p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages-vocabularies" class="govuk-link">manages vocabularies</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/69f60d2bea1f7a34930689b0/image.svg" alt="Coordinator"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="oruk-publisher">ORUK Publisher</h4>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation that makes service information available through ORUK-compliant interfaces for reuse by other directories and systems.</p>
+<p class="govuk-body"><strong>Specialised by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#aggregator" class="govuk-link">Aggregator</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#publishes-service-data-through" class="govuk-link">publishes service data through</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/698c9141f751de507ccac8fc/image.svg" alt="ORUK Publisher"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="service-directory-curator">Service Directory Curator</h4>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation responsible for managing the quality, completeness, and relevance of service records within a Service Directory.</p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages" class="govuk-link">manages</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/69e786d52f9c85da4fb27127/image.svg" alt="Service Directory Curator"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="service-provider">Service Provider</h4>
+<p class="govuk-body"><strong>Type:</strong> organisation</p>
+<p class="govuk-body">An organisation that delivers one or more services that may be described, classified, and included in a Service Directory.</p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#supplies-service-information" class="govuk-link">supplies service information</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/698c91a4f751de507ccac90d/image.svg" alt="Service Provider"></p>
+<h3 class="govuk-heading-m" id="human-roles">Human Roles</h3>
+<h4 class="govuk-heading-s" id="commissioner">Commissioner</h4>
+<p class="govuk-body"><strong>Type:</strong> human</p>
+<p class="govuk-body">A person who is responsible for planning, funding, or arranging services based on identified needs, priorities, and available provision.</p>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses-insights" class="govuk-link">uses insights</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/69f61433ea1f7a3493069228/image.svg" alt="Commissioner"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="enquirer">Enquirer</h4>
+<p class="govuk-body"><strong>Type:</strong> human</p>
+<p class="govuk-body">A person who seeks to discover services relevant to a set of needs, either for themselves or on behalf of another person.</p>
+<p class="govuk-body"><strong>Specialised by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#link-worker" class="govuk-link">Link Worker</a></li>
+<li><a href="#person-with-needs" class="govuk-link">Person with Needs</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses" class="govuk-link">uses</a></li>
+</ul>
+<p class="govuk-body"><img src="./roles/69ad6a49c3a89f06e19ff2aa/image.svg" alt="Enquirer"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="link-worker">Link Worker</h4>
+<p class="govuk-body"><strong>Type:</strong> human</p>
+<p class="govuk-body">A front-line professional who helps a person to identify needs and discover services that may be relevant to them.</p>
+<p class="govuk-body"><em>Specialises: <a href="#enquirer" class="govuk-link">Enquirer</a></em></p>
+<p class="govuk-body"><img src="./roles/698c901cf751de507ccac8e0/image.svg" alt="Link Worker"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h4 class="govuk-heading-s" id="person-with-needs">Person with Needs</h4>
+<p class="govuk-body"><strong>Type:</strong> human</p>
+<p class="govuk-body">A person who seeks to discover services relevant to their own situation, circumstances, or needs.</p>
+<p class="govuk-body"><em>Specialises: <a href="#enquirer" class="govuk-link">Enquirer</a></em></p>
+<p class="govuk-body"><img src="./roles/698c909bf751de507ccac8ed/image.svg" alt="Person with Needs"></p>
+<h2 class="govuk-heading-l" id="capabilities-1">Capabilities</h2>
+<h3 class="govuk-heading-m" id="analyse-service-provision">Analyse Service Provision</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-insight-analysis" class="govuk-link">Service Insight &amp; Analysis</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Analyse service data to understand the distribution, types, and characteristics of services across a locality or domain.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#produce-decision-support-insights" class="govuk-link">Produce Decision Support Insights</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f6130cea1f7a34930690d9/image.svg" alt="Analyse Service Provision"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="assure-service-information">Assure Service Information</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-directory" class="govuk-link">Service Directory</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Verify and maintain the quality of service information, including its accuracy, completeness, timeliness, and suitability for publication.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69934310f751de507ccbb8e5/image.svg" alt="Assure Service Information"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="classify-service-information">Classify Service Information</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-directory" class="govuk-link">Service Directory</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Assign classifications, categories, or tags to service records to support consistent organisation, filtering, and discovery.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>can use</em> → <a href="#publish-vocabularies" class="govuk-link">Publish Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/699343f5f751de507ccbb9c5/image.svg" alt="Classify Service Information"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="expose-mcp-server-interface">Expose MCP Server Interface</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#web-ai-publishing-interface" class="govuk-link">Web &amp; AI Publishing Interface</a></p>
+<p class="govuk-body">Provide a Model Context Protocol interface that allows authorised AI agents or applications to retrieve service information, directory metadata, and related structured resources in a controlled, machine-actionable form.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#publish-structured-service-metadata" class="govuk-link">Publish Structured Service Metadata</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f617f0ea1f7a34930695a5/image.svg" alt="Expose MCP Server Interface"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="expose-oruk-service-endpoints">Expose ORUK Service Endpoints</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-publisher" class="govuk-link">Service Publisher</a></p>
+<p class="govuk-body"><strong>Type:</strong> Interface</p>
+<p class="govuk-body">Provide standardised web methods for accessing service information, including retrieval of service collections and individual service records.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#provide-service-retrieval" class="govuk-link">Provide Service Retrieval</a></li>
+<li><a href="#retrieve-matching-services" class="govuk-link">Retrieve Matching Services</a></li>
+<li><a href="#retrieve-service-data" class="govuk-link">Retrieve Service Data</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/698c9579f751de507ccac9a5/image.svg" alt="Expose ORUK Service Endpoints"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="gather-enquiry-input">Gather Enquiry Input</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-finder" class="govuk-link">Service Finder</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Collect input from an enquirer describing their needs, which may be expressed as structured search criteria or as a description of a person’s situation.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/6993397cf751de507ccbb4e9/image.svg" alt="Gather Enquiry Input"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="gather-service-information">Gather Service Information</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-directory" class="govuk-link">Service Directory</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Obtain service information from service providers or other sources through communication, submission, or import, for inclusion in the directory.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#supplies-service-information" class="govuk-link">supplies service information</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/6993426cf751de507ccbb85d/image.svg" alt="Gather Service Information"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="interpret-enquiry">Interpret Enquiry</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-finder" class="govuk-link">Service Finder</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Interpret the enquirer’s input to identify relevant search criteria, classifications, or filters that can be used to match services.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e7ae0b2f9c85da4fb285ba/image.svg" alt="Interpret Enquiry"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="manage-service-information">Manage Service Information</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-directory" class="govuk-link">Service Directory</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Create, update, and maintain service records as a coherent and curated set, ensuring that service information remains accurate, complete, and relevant for its defined scope.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#store-service-data" class="govuk-link">Store Service Data</a></li>
+<li><em>requires</em> → <a href="#gather-service-information" class="govuk-link">Gather Service Information</a></li>
+<li><em>requires</em> → <a href="#assure-service-information" class="govuk-link">Assure Service Information</a></li>
+<li><em>requires</em> → <a href="#classify-service-information" class="govuk-link">Classify Service Information</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages" class="govuk-link">manages</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69933f72f751de507ccbb6ae/image.svg" alt="Manage Service Information"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="manage-vocabularies">Manage Vocabularies</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#vocabulary-management" class="govuk-link">Vocabulary Management</a></p>
+<p class="govuk-body">Create, update, version, and retire controlled vocabularies used to classify service information.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#notify-vocabulary-changes" class="govuk-link">Notify Vocabulary Changes</a></li>
+<li><a href="#publish-vocabularies" class="govuk-link">Publish Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manages-vocabularies" class="govuk-link">manages vocabularies</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f60ddcea1f7a3493068ac1/image.svg" alt="Manage Vocabularies"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="notify-vocabulary-changes">Notify Vocabulary Changes</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#vocabulary-management" class="govuk-link">Vocabulary Management</a></p>
+<p class="govuk-body">Alert subscribing organisations and systems when vocabularies are created, changed, deprecated, or withdrawn.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#manage-vocabularies" class="govuk-link">Manage Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f60e6aea1f7a3493068be3/image.svg" alt="Notify Vocabulary Changes"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="present-service-results">Present Service Results</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-finder" class="govuk-link">Service Finder</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Present matching services to the enquirer in a clear and usable form to support understanding, comparison, and referral.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69933c72f751de507ccbb5fb/image.svg" alt="Present Service Results"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="produce-decision-support-insights">Produce Decision Support Insights</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-insight-analysis" class="govuk-link">Service Insight &amp; Analysis</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Present insights in a form suitable for commissioners and planners, such as reports, dashboards, or data extracts.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#analyse-service-provision" class="govuk-link">Analyse Service Provision</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses-insights" class="govuk-link">uses insights</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f613abea1f7a349306917e/image.svg" alt="Produce Decision Support Insights"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="provide-service-discovery">Provide Service Discovery</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-finder" class="govuk-link">Service Finder</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Coordinate the end-to-end process of gathering an enquirer’s input, interpreting that input, retrieving matching services, and presenting results to support service discovery.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#gather-enquiry-input" class="govuk-link">Gather Enquiry Input</a></li>
+<li><em>requires</em> → <a href="#interpret-enquiry" class="govuk-link">Interpret Enquiry</a></li>
+<li><em>requires</em> → <a href="#retrieve-matching-services" class="govuk-link">Retrieve Matching Services</a></li>
+<li><em>requires</em> → <a href="#present-service-results" class="govuk-link">Present Service Results</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#uses" class="govuk-link">uses</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/6993318cf751de507ccbb395/image.svg" alt="Provide Service Discovery"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="provide-service-retrieval">Provide Service Retrieval</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-publisher" class="govuk-link">Service Publisher</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Respond to requests for service information by retrieving and returning ORUK-compliant representations based on the exposed endpoints.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#publishes-service-data-through" class="govuk-link">publishes service data through</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e784132f9c85da4fb26eef/image.svg" alt="Provide Service Retrieval"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="publish-directory-index-page">Publish Directory Index Page</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#web-ai-publishing-interface" class="govuk-link">Web &amp; AI Publishing Interface</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Publish a publicly accessible entry point to the directory that presents directory-level information and supports discovery of the services it contains.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>can use</em> → <a href="#publish-structured-service-metadata" class="govuk-link">Publish Structured Service Metadata</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e78f482f9c85da4fb2731b/image.svg" alt="Publish Directory Index Page"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="publish-service-landing-pages">Publish Service Landing Pages</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#web-ai-publishing-interface" class="govuk-link">Web &amp; AI Publishing Interface</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Publish publicly accessible pages for individual services that present service information in a stable, human-readable form suitable for linking, discovery, and referral.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#publish-structured-service-metadata" class="govuk-link">Publish Structured Service Metadata</a></li>
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e78e8d2f9c85da4fb272a8/image.svg" alt="Publish Service Landing Pages"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="publish-structured-service-metadata">Publish Structured Service Metadata</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#web-ai-publishing-interface" class="govuk-link">Web &amp; AI Publishing Interface</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Publish structured representations of directory and service information to support machine interpretation, indexing, and reuse by search engines, applications, and AI systems.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#expose-mcp-server-interface" class="govuk-link">Expose MCP Server Interface</a></li>
+<li><a href="#publish-directory-index-page" class="govuk-link">Publish Directory Index Page</a></li>
+<li><a href="#publish-service-landing-pages" class="govuk-link">Publish Service Landing Pages</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e7ab842f9c85da4fb28314/image.svg" alt="Publish Structured Service Metadata"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="publish-vocabularies">Publish Vocabularies</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#vocabulary-management" class="govuk-link">Vocabulary Management</a></p>
+<p class="govuk-body">Make controlled vocabularies available to organisations and systems that need to classify, validate, search, aggregate, or interpret service information.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#manage-vocabularies" class="govuk-link">Manage Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#classify-service-information" class="govuk-link">Classify Service Information</a></li>
+<li><a href="#reconcile-service-data" class="govuk-link">Reconcile Service Data</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69f60e24ea1f7a3493068b50/image.svg" alt="Publish Vocabularies"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="reconcile-service-data">Reconcile Service Data</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#aggregator" class="govuk-link">Aggregator</a></p>
+<p class="govuk-body"><strong>Type:</strong> Activity</p>
+<p class="govuk-body">Combine and harmonise service data from multiple sources by deduplicating records, resolving inconsistencies, and aligning classifications to produce a consistent view.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#stage-service-data" class="govuk-link">Stage Service Data</a></li>
+<li><em>can use</em> → <a href="#publish-vocabularies" class="govuk-link">Publish Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Participations:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#reconciles" class="govuk-link">reconciles</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e77fd92f9c85da4fb26c12/image.svg" alt="Reconcile Service Data"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="retrieve-matching-services">Retrieve Matching Services</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-finder" class="govuk-link">Service Finder</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Query one or more service sources to retrieve services that match the interpreted enquiry.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>calls</em> → <a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69933aeff751de507ccbb56b/image.svg" alt="Retrieve Matching Services"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="retrieve-service-data">Retrieve Service Data</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#aggregator" class="govuk-link">Aggregator</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Retrieve service information from one or more ORUK-compliant publishers using standard interfaces.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>calls</em> → <a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#stage-service-data" class="govuk-link">Stage Service Data</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e7a9be2f9c85da4fb27f14/image.svg" alt="Retrieve Service Data"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="stage-service-data">Stage Service Data</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#aggregator" class="govuk-link">Aggregator</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Store retrieved service data in a controlled environment to support processing, reconciliation, and reuse.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="#retrieve-service-data" class="govuk-link">Retrieve Service Data</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#reconcile-service-data" class="govuk-link">Reconcile Service Data</a></li>
+<li><a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69e780a72f9c85da4fb26c74/image.svg" alt="Stage Service Data"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="store-service-data">Store Service Data</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-directory" class="govuk-link">Service Directory</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Persist service records, including their attributes, classifications, and relationships, in a structured form that supports retrieval, update, and reuse.</p>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#manage-service-information" class="govuk-link">Manage Service Information</a></li>
+<li><a href="#transform-service-data-to-oruk" class="govuk-link">Transform Service Data to ORUK</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/69933fb4f751de507ccbb6ea/image.svg" alt="Store Service Data"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="transform-service-data-to-oruk">Transform Service Data to ORUK</h3>
+<p class="govuk-body"><strong>System:</strong> <a href="#service-publisher" class="govuk-link">Service Publisher</a></p>
+<p class="govuk-body"><strong>Type:</strong> Digital</p>
+<p class="govuk-body">Transform service information from one or more source systems into ORUK-compliant representations suitable for interoperable publication.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>can use</em> → <a href="#store-service-data" class="govuk-link">Store Service Data</a></li>
+<li><em>can use</em> → <a href="#stage-service-data" class="govuk-link">Stage Service Data</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="#analyse-service-provision" class="govuk-link">Analyse Service Provision</a></li>
+<li><a href="#expose-oruk-service-endpoints" class="govuk-link">Expose ORUK Service Endpoints</a></li>
+<li><a href="#publish-service-landing-pages" class="govuk-link">Publish Service Landing Pages</a></li>
+</ul>
+<p class="govuk-body"><img src="./capabilities/698c93a2f751de507ccac936/image.svg" alt="Transform Service Data to ORUK"></p>
+<h2 class="govuk-heading-l" id="participations-1">Participations</h2>
+<h3 class="govuk-heading-m" id="manages">manages</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#service-directory-curator" class="govuk-link">Service Directory Curator</a><br>
+<strong>Capability:</strong> <a href="#manage-service-information" class="govuk-link">Manage Service Information</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/69e787262f9c85da4fb27198/image.svg" alt="manages"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="manages-vocabularies">manages vocabularies</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#coordinator" class="govuk-link">Coordinator</a><br>
+<strong>Capability:</strong> <a href="#manage-vocabularies" class="govuk-link">Manage Vocabularies</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/69f60fb3ea1f7a3493068e4b/image.svg" alt="manages vocabularies"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="publishes-service-data-through">publishes service data through</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#oruk-publisher" class="govuk-link">ORUK Publisher</a><br>
+<strong>Capability:</strong> <a href="#provide-service-retrieval" class="govuk-link">Provide Service Retrieval</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/698c93d8f751de507ccac952/image.svg" alt="publishes service data through"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="reconciles">reconciles</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#aggregator" class="govuk-link">Aggregator</a><br>
+<strong>Capability:</strong> <a href="#reconcile-service-data" class="govuk-link">Reconcile Service Data</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/69e782432f9c85da4fb26da7/image.svg" alt="reconciles"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="supplies-service-information">supplies service information</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#service-provider" class="govuk-link">Service Provider</a><br>
+<strong>Capability:</strong> <a href="#gather-service-information" class="govuk-link">Gather Service Information</a><br>
+<strong>Type:</strong> communication</p>
+<p class="govuk-body"><img src="./participations/6993436df751de507ccbb97a/image.svg" alt="supplies service information"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="uses">uses</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#enquirer" class="govuk-link">Enquirer</a><br>
+<strong>Capability:</strong> <a href="#provide-service-discovery" class="govuk-link">Provide Service Discovery</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/699339e4f751de507ccbb53e/image.svg" alt="uses"></p>
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+<h3 class="govuk-heading-m" id="uses-insights">uses insights</h3>
+<p class="govuk-body"><strong>Role:</strong> <a href="#commissioner" class="govuk-link">Commissioner</a><br>
+<strong>Capability:</strong> <a href="#produce-decision-support-insights" class="govuk-link">Produce Decision Support Insights</a><br>
+<strong>Type:</strong> initiation</p>
+<p class="govuk-body"><img src="./participations/69f61471ea1f7a34930692cf/image.svg" alt="uses insights"></p>
+
+    </main>
+  </div>
+  <script type="module">
+    import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.js';
+    initAll();
+  </script>
+</body>
+</html>

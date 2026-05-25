@@ -1,0 +1,85 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69933f19f751de507ccbb675 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Directory";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69933f19f751de507ccbb675";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69934310f751de507ccbb8e5
+                                    
+                            capability_699343f5f751de507ccbb9c5
+                                    
+                            capability_6993426cf751de507ccbb85d
+                                    
+                            capability_69933f72f751de507ccbb6ae
+                                    
+                            capability_69933fb4f751de507ccbb6ea
+                                    
+                        }
+                    
+            capability_69934310f751de507ccbb8e5 [ label="Assure Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69934310f751de507ccbb8e5"]; 
+            capability_699343f5f751de507ccbb9c5 [ label="Classify Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_699343f5f751de507ccbb9c5"]; 
+            capability_6993426cf751de507ccbb85d [ label="Gather Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_6993426cf751de507ccbb85d"]; 
+            capability_69933f72f751de507ccbb6ae [ label="Manage Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69933f72f751de507ccbb6ae"]; 
+            capability_69933fb4f751de507ccbb6ea [ label="Store Service Data", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69933fb4f751de507ccbb6ea"]; 
+                    }
+                    
+                    subgraph cluster_system_69f60d92ea1f7a3493068a36 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Vocabulary Management";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69f60d92ea1f7a3493068a36";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69f60e24ea1f7a3493068b50
+                                    
+                        }
+                    
+            capability_69f60e24ea1f7a3493068b50 [ label="Publish Vocabularies", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69f60e24ea1f7a3493068b50"]; 
+                    }
+                    
+            
+            subgraph cluster_role_698c91a4f751de507ccac90d {label="Service Provider"; labelloc="b"; peripheries=0; role_698c91a4f751de507ccac90d};
+            role_698c91a4f751de507ccac90d [image="organisation.png", peripheries=0, label="", URL="role_698c91a4f751de507ccac90d" ];
+    
+            
+            subgraph cluster_role_69e786d52f9c85da4fb27127 {label="Service Directory Curator"; labelloc="b"; peripheries=0; role_69e786d52f9c85da4fb27127};
+            role_69e786d52f9c85da4fb27127 [image="organisation.png", peripheries=0, label="", URL="role_69e786d52f9c85da4fb27127" ];
+    
+        }            
+        
+        role_698c91a4f751de507ccac90d -> capability_6993426cf751de507ccbb85d [style="solid" taillabel="supplies\lservice\linformati n\l" ];
+        role_69e786d52f9c85da4fb27127 -> capability_69933f72f751de507ccbb6ae [style="solid" taillabel="manages\l" ];
+        capability_699343f5f751de507ccbb9c5 -> capability_69f60e24ea1f7a3493068b50 [style="dashed" taillabel="can use\l" color=blue ];
+        capability_69933f72f751de507ccbb6ae -> capability_69933fb4f751de507ccbb6ea [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_69933fb4f751de507ccbb6ea -> capability_69933f72f751de507ccbb6ae [style="invis"  weight=100];
+        capability_69933f72f751de507ccbb6ae -> capability_6993426cf751de507ccbb85d [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_6993426cf751de507ccbb85d -> capability_69933fb4f751de507ccbb6ea [style="invis"  weight=100];
+        capability_69933f72f751de507ccbb6ae -> capability_69934310f751de507ccbb8e5 [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_69934310f751de507ccbb8e5 -> capability_6993426cf751de507ccbb85d [style="invis"  weight=100];
+        capability_69933f72f751de507ccbb6ae -> capability_699343f5f751de507ccbb9c5 [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_699343f5f751de507ccbb9c5 -> capability_69934310f751de507ccbb8e5 [style="invis"  weight=100];}
+        

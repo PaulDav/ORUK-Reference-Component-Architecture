@@ -1,0 +1,38 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69933103f751de507ccbb36f {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Finder";
+                        fontname="Arial";
+                        fontsize=7;
+                    
+                        capability_6993318cf751de507ccbb395 [ label="Provide Service Discovery", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_6993318cf751de507ccbb395"]; 
+                    }
+                    
+            
+            subgraph cluster_role_69ad6a49c3a89f06e19ff2aa {label="Enquirer"; labelloc="b"; peripheries=0; role_69ad6a49c3a89f06e19ff2aa};
+            role_69ad6a49c3a89f06e19ff2aa [image="human.png", peripheries=0, label="", URL="role_69ad6a49c3a89f06e19ff2aa" ];
+    
+            
+            subgraph cluster_role_698c901cf751de507ccac8e0 {label="Link Worker"; labelloc="b"; peripheries=0; role_698c901cf751de507ccac8e0};
+            role_698c901cf751de507ccac8e0 [image="human.png", peripheries=0, label="", URL="role_698c901cf751de507ccac8e0" ];
+    
+        }            
+        
+        role_69ad6a49c3a89f06e19ff2aa -> capability_6993318cf751de507ccbb395 [style="solid" taillabel="uses\l" ];
+        role_698c901cf751de507ccac8e0 -> role_69ad6a49c3a89f06e19ff2aa [style="dashed"  color=purple];}
+        

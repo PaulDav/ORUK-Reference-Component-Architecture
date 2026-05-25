@@ -1,0 +1,36 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69933f19f751de507ccbb675 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Directory";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69933f19f751de507ccbb675";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69934310f751de507ccbb8e5
+                                    
+                        }
+                    
+            capability_69934310f751de507ccbb8e5 [ label="Assure Service Information", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69934310f751de507ccbb8e5"]; 
+                    }
+                    
+        }            
+        }
+        

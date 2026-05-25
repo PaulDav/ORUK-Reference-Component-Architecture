@@ -1,0 +1,46 @@
+{
+    "name": "Retrieve Matching Services",
+    "type": "Digital",
+    "status": "in use",
+    "idSystem": "69933103f751de507ccbb36f",
+    "_id": "69933aeff751de507ccbb56b",
+    "createdAt": "2026-02-16T15:42:39.736Z",
+    "updatedAt": "2026-04-21T17:08:05.365Z",
+    "Dependencies": [
+        {
+            "idCapability": "698c9579f751de507ccac9a5",
+            "type": "calls",
+            "_id": "69933b08f751de507ccbb595"
+        }
+    ],
+    "description": "Query one or more service sources to retrieve services that match the interpreted enquiry.",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

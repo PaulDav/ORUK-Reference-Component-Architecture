@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Directory</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav aria-label="Breadcrumb" id="breadcrumb" hidden></nav>
+  <main class="page-content" id="main-content">
+    <h1 id="service-directory">Service Directory</h1>
+<p>A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme).</p>
+<p>It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="../../capabilities/69934310f751de507ccbb8e5/index.html">Assure Service Information</a></li>
+<li><a href="../../capabilities/699343f5f751de507ccbb9c5/index.html">Classify Service Information</a></li>
+<li><a href="../../capabilities/6993426cf751de507ccbb85d/index.html">Gather Service Information</a></li>
+<li><a href="../../capabilities/69933f72f751de507ccbb6ae/index.html">Manage Service Information</a></li>
+<li><a href="../../capabilities/69933fb4f751de507ccbb6ea/index.html">Store Service Data</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="../../participations/69e787262f9c85da4fb27198/index.html">manages</a></li>
+<li><a href="../../participations/6993436df751de507ccbb97a/index.html">supplies service information</a></li>
+</ul>
+<p><img src="../../systems/69933f19f751de507ccbb675/image.svg" alt="Service Directory" /></p>
+  </main>
+  <script>(function(){
+  var K='dsd_trail',pid="systems/69933f19f751de507ccbb675",ptitle="Service Directory",phref="systems/69933f19f751de507ccbb675/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol><li><a href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li><a href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li><span aria-current="page">'+h(ptitle)+'</span></li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

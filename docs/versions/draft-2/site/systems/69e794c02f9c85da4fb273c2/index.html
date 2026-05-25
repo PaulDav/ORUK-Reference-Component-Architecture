@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web &amp; AI Publishing Interface</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav aria-label="Breadcrumb" id="breadcrumb" hidden></nav>
+  <main class="page-content" id="main-content">
+    <h1 id="web--ai-publishing-interface">Web &amp; AI Publishing Interface</h1>
+<p>A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.</p>
+<p>It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="../../capabilities/69f617f0ea1f7a34930695a5/index.html">Expose MCP Server Interface</a></li>
+<li><a href="../../capabilities/69e78f482f9c85da4fb2731b/index.html">Publish Directory Index Page</a></li>
+<li><a href="../../capabilities/69e78e8d2f9c85da4fb272a8/index.html">Publish Service Landing Pages</a></li>
+<li><a href="../../capabilities/69e7ab842f9c85da4fb28314/index.html">Publish Structured Service Metadata</a></li>
+</ul>
+<p><img src="../../systems/69e794c02f9c85da4fb273c2/image.svg" alt="Web & AI Publishing Interface" /></p>
+  </main>
+  <script>(function(){
+  var K='dsd_trail',pid="systems/69e794c02f9c85da4fb273c2",ptitle="Web & AI Publishing Interface",phref="systems/69e794c02f9c85da4fb273c2/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol><li><a href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li><a href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li><span aria-current="page">'+h(ptitle)+'</span></li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

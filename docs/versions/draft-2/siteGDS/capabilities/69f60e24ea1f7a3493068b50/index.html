@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish Vocabularies</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css">
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <div class="govuk-width-container">
+    <nav aria-label="Breadcrumb" id="breadcrumb" class="govuk-breadcrumbs" hidden></nav>
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl" id="publish-vocabularies">Publish Vocabularies</h1>
+<p class="govuk-body"><strong>System:</strong> <a href="../../systems/69f60d92ea1f7a3493068a36/index.html" class="govuk-link">Vocabulary Management</a></p>
+<p class="govuk-body">Make controlled vocabularies available to organisations and systems that need to classify, validate, search, aggregate, or interpret service information.</p>
+<p class="govuk-body"><strong>Dependencies:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><em>requires</em> → <a href="../../capabilities/69f60ddcea1f7a3493068ac1/index.html" class="govuk-link">Manage Vocabularies</a></li>
+</ul>
+<p class="govuk-body"><strong>Depended on by:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="../../capabilities/699343f5f751de507ccbb9c5/index.html" class="govuk-link">Classify Service Information</a></li>
+<li><a href="../../capabilities/69e77fd92f9c85da4fb26c12/index.html" class="govuk-link">Reconcile Service Data</a></li>
+</ul>
+<p class="govuk-body"><img src="../../capabilities/69f60e24ea1f7a3493068b50/image.svg" alt="Publish Vocabularies"></p>
+
+    </main>
+  </div>
+  <script type="module">
+    import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.js';
+    initAll();
+  </script>
+  <script>(function(){
+  var K='dsd_trail',pid="capabilities/69f60e24ea1f7a3493068b50",ptitle="Publish Vocabularies",phref="capabilities/69f60e24ea1f7a3493068b50/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li class="govuk-breadcrumbs__list-item" aria-current="page">'+h(ptitle)+'</li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

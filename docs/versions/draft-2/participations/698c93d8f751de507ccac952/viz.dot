@@ -1,0 +1,38 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_698c94aef751de507ccac96b {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Publisher";
+                        fontname="Arial";
+                        fontsize=7;
+                    
+                        capability_69e784132f9c85da4fb26eef [ label="Provide Service Retrieval", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e784132f9c85da4fb26eef"]; 
+                    }
+                    
+            
+            subgraph cluster_role_698c9141f751de507ccac8fc {label="ORUK Publisher"; labelloc="b"; peripheries=0; role_698c9141f751de507ccac8fc};
+            role_698c9141f751de507ccac8fc [image="organisation.png", peripheries=0, label="", URL="role_698c9141f751de507ccac8fc" ];
+    
+            
+            subgraph cluster_role_69e781e12f9c85da4fb26d35 {label="Aggregator"; labelloc="b"; peripheries=0; role_69e781e12f9c85da4fb26d35};
+            role_69e781e12f9c85da4fb26d35 [image="organisation.png", peripheries=0, label="", URL="role_69e781e12f9c85da4fb26d35" ];
+    
+        }            
+        
+        role_698c9141f751de507ccac8fc -> capability_69e784132f9c85da4fb26eef [style="solid" taillabel="publishes\lservice\ldata\lthrough\l" ];
+        role_69e781e12f9c85da4fb26d35 -> role_698c9141f751de507ccac8fc [style="dashed"  color=purple];}
+        

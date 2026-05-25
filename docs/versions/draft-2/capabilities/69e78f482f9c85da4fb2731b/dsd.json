@@ -1,0 +1,46 @@
+{
+    "name": "Publish Directory Index Page",
+    "description": "Publish a publicly accessible entry point to the directory that presents directory-level information and supports discovery of the services it contains.",
+    "type": "Digital",
+    "status": "in use",
+    "idSystem": "69e794c02f9c85da4fb273c2",
+    "_id": "69e78f482f9c85da4fb2731b",
+    "createdAt": "2026-04-21T14:52:56.257Z",
+    "updatedAt": "2026-04-21T17:11:44.716Z",
+    "Dependencies": [
+        {
+            "idCapability": "69e7ab842f9c85da4fb28314",
+            "type": "can use",
+            "_id": "69e7ac2a2f9c85da4fb28425"
+        }
+    ],
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

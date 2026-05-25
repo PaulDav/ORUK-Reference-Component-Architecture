@@ -1,0 +1,70 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69e77f642f9c85da4fb26bbd {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Aggregator";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69e77f642f9c85da4fb26bbd";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69e77fd92f9c85da4fb26c12
+                                    
+                            capability_69e780a72f9c85da4fb26c74
+                                    
+                        }
+                    
+            capability_69e77fd92f9c85da4fb26c12 [ label="Reconcile Service Data", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e77fd92f9c85da4fb26c12"]; 
+            capability_69e780a72f9c85da4fb26c74 [ label="Stage Service Data", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e780a72f9c85da4fb26c74"]; 
+                    }
+                    
+                    subgraph cluster_system_69f60d92ea1f7a3493068a36 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Vocabulary Management";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69f60d92ea1f7a3493068a36";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69f60e24ea1f7a3493068b50
+                                    
+                        }
+                    
+            capability_69f60e24ea1f7a3493068b50 [ label="Publish Vocabularies", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69f60e24ea1f7a3493068b50"]; 
+                    }
+                    
+            
+            subgraph cluster_role_69e781e12f9c85da4fb26d35 {label="Aggregator"; labelloc="b"; peripheries=0; role_69e781e12f9c85da4fb26d35};
+            role_69e781e12f9c85da4fb26d35 [image="organisation.png", peripheries=0, label="", URL="role_69e781e12f9c85da4fb26d35" ];
+    
+            
+            subgraph cluster_role_698c9141f751de507ccac8fc {label="ORUK Publisher"; labelloc="b"; peripheries=0; role_698c9141f751de507ccac8fc};
+            role_698c9141f751de507ccac8fc [image="organisation.png", peripheries=0, label="", URL="role_698c9141f751de507ccac8fc" ];
+    
+        }            
+        
+        role_69e781e12f9c85da4fb26d35 -> capability_69e77fd92f9c85da4fb26c12 [style="solid" taillabel="reconciles\l" ];
+        role_69e781e12f9c85da4fb26d35 -> role_698c9141f751de507ccac8fc [style="dashed"  color=purple];
+        capability_69e77fd92f9c85da4fb26c12 -> capability_69e780a72f9c85da4fb26c74 [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_69e780a72f9c85da4fb26c74 -> capability_69e77fd92f9c85da4fb26c12 [style="invis"  weight=100];
+        capability_69e77fd92f9c85da4fb26c12 -> capability_69f60e24ea1f7a3493068b50 [style="dashed" taillabel="can use\l" color=blue ];}
+        

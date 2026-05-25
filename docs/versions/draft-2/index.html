@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORUK Component Architecture</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   Oxygen, Ubuntu, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a1a;          /* contrast ratio > 7:1 on white — WCAG AAA */
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.25;
+      margin-top: 1.5em;
+      margin-bottom: 0.4em;
+    }
+    h1 { font-size: 2rem;    border-bottom: 2px solid #949494; padding-bottom: 0.3em; }
+    h2 { font-size: 1.5rem;  border-bottom: 1px solid #949494; padding-bottom: 0.2em; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem;  }
+    p  { margin: 0.4em 0 0.9em; }
+
+    a       { color: #0550ae; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus { outline: 2px solid #0550ae; outline-offset: 2px; } /* keyboard nav */
+
+    /* ── Images — fluid, never overflow ── */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1em 0;
+    }
+
+    /* ── Tables — horizontally scrollable on small screens ── */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      display: block;
+      overflow-x: auto;          /* scroll rather than overflow on narrow screens */
+      -webkit-overflow-scrolling: touch;
+    }
+    th, td {
+      border: 1px solid #949494;
+      padding: 0.45em 0.75em;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f6f8fa;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── Code ── */
+    code {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.875em;
+      background: #f0f0f0;
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+    }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid #949494;
+      border-radius: 6px;
+      padding: 1em;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; font-size: 0.875em; }
+
+    /* ── Blockquotes (used for version sections) ── */
+    blockquote {
+      border-left: 4px solid #949494;
+      margin: 0.5em 0;
+      padding: 0.25em 1em;
+      color: #555;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #949494;
+      margin: 2em 0;
+    }
+
+    /* ── Skip link (site pages only; harmless in makeHtmlPage which has no .skip-link element) ── */
+    .skip-link { position: absolute; top: -40px; left: 0; background: #0550ae; color: #fff; padding: 0.5rem 1rem; z-index: 100; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+    /* ── Breadcrumb (site pages only; harmless without a #breadcrumb element) ── */
+    #breadcrumb { padding: 0.5rem 1.5rem; font-size: 0.875em; background: #f6f8fa; border-bottom: 1px solid #949494; }
+    #breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+    #breadcrumb li { display: flex; align-items: center; }
+    #breadcrumb li + li::before { content: '›'; margin: 0 0.4rem; color: #57606a; }
+    #breadcrumb a { color: #0550ae; }
+
+    /* ── Responsive breakpoint ── */
+    @media (max-width: 640px) {
+      .page-content { padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.25rem; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      a            { color: #000; }
+      a::after     { content: ' (' attr(href) ')'; font-size: 0.8em; color: #555; }
+      .page-content { max-width: 100%; padding: 0; }
+      table        { display: table; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-content" id="main-content">
+    <h1 id="solution-oruk-component-architecture">solution: ORUK Component Architecture</h1>
+<blockquote>
+  <h2 id="version-draft-2">Version: draft 2</h2>
+  <p><em>Created: 3 May 2026</em></p>
+  <p>For presentation to GMCA for ORUK Pilots.</p>
+</blockquote>
+<p><img src="./image.svg" alt="ORUK Component Architecture" /></p>
+<h2 id="renditions">Renditions</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graphviz DOT</td>
+<td><a href="./viz.dot">viz.dot</a></td>
+</tr>
+<tr>
+<td>XMI (UML)</td>
+<td><a href="./solution.xmi">solution.xmi</a></td>
+</tr>
+<tr>
+<td>DSD JSON</td>
+<td><a href="./dsd.json">dsd.json</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="index">Index</h2>
+<h3 id="systems">Systems</h3>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aggregator">Aggregator</a></td>
+<td>A system that retrieves service information from one or more ORUK-compliant publishers, stages that information, and reconciles it to produce a consistent, combined view across multiple sources. It supports activities such as deduplication, normalisation, and alignment to common classifications, but does not own the authoritative service records or define the original publication of those records.</td>
+</tr>
+<tr>
+<td><a href="#service-directory">Service Directory</a></td>
+<td>A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme). It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</td>
+</tr>
+<tr>
+<td><a href="#service-finder">Service Finder</a></td>
+<td>A system that enables an enquirer to discover services by gathering inputs that may take the form of explicit structured search queries descriptions of a person’s situation and needs, interpreting those inputs as required … to then query one or more service sources, and present relevant results. An enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.</td>
+</tr>
+<tr>
+<td><a href="#service-insight-analysis">Service Insight & Analysis</a></td>
+<td>A system that analyses service information across one or more Service Directories, Publishers, or Aggregators to derive insights about service provision, coverage, demand, and gaps within a defined locality or scope.</td>
+</tr>
+<tr>
+<td><a href="#service-publisher">Service Publisher</a></td>
+<td>A system that transforms service information into ORUK-compliant representations and exposes interoperable web methods for retrieving that information. It enables consistent, standardised publication of service data for reuse across multiple directories and systems. It may source service information from one or more Service Directories or other content stores, but does not own the authoritative service records.</td>
+</tr>
+<tr>
+<td><a href="#vocabulary-management">Vocabulary Management</a></td>
+<td>A system that manages and publishes controlled vocabularies used to classify service information across multiple Service Directories. It supports version control, distribution, and change notification for vocabularies so that directories, publishers, finders, and aggregators can apply and interpret classifications consistently.</td>
+</tr>
+<tr>
+<td><a href="#web-ai-publishing-interface">Web & AI Publishing Interface</a></td>
+<td>A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation. It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="roles">Roles</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aggregator">Aggregator</a></td>
+<td>organisation</td>
+<td>An organisation that retrieves service information from multiple ORUK Publishers and reconciles it to produce a combined view for reuse or further publication.</td>
+</tr>
+<tr>
+<td><a href="#commissioner">Commissioner</a></td>
+<td>human</td>
+<td>A person who is responsible for planning, funding, or arranging services based on identified needs, priorities, and available provision.</td>
+</tr>
+<tr>
+<td><a href="#coordinator">Coordinator</a></td>
+<td>organisation</td>
+<td>An organisation that coordinates the alignment of standards, vocabularies, and practices across multiple Service Publishers and Service Directories to ensure that service information can be consistently published, discovered, and aggregated.</td>
+</tr>
+<tr>
+<td><a href="#enquirer">Enquirer</a></td>
+<td>human</td>
+<td>A person who seeks to discover services relevant to a set of needs, either for themselves or on behalf of another person.</td>
+</tr>
+<tr>
+<td><a href="#link-worker">Link Worker</a></td>
+<td>human</td>
+<td>A front-line professional who helps a person to identify needs and discover services that may be relevant to them.</td>
+</tr>
+<tr>
+<td><a href="#oruk-publisher">ORUK Publisher</a></td>
+<td>organisation</td>
+<td>An organisation that makes service information available through ORUK-compliant interfaces for reuse by other directories and systems.</td>
+</tr>
+<tr>
+<td><a href="#person-with-needs">Person with Needs</a></td>
+<td>human</td>
+<td>A person who seeks to discover services relevant to their own situation, circumstances, or needs.</td>
+</tr>
+<tr>
+<td><a href="#service-directory-curator">Service Directory Curator</a></td>
+<td>organisation</td>
+<td>An organisation responsible for managing the quality, completeness, and relevance of service records within a Service Directory.</td>
+</tr>
+<tr>
+<td><a href="#service-provider">Service Provider</a></td>
+<td>organisation</td>
+<td>An organisation that delivers one or more services that may be described, classified, and included in a Service Directory.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capabilities">Capabilities</h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>System</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#analyse-service-provision">Analyse Service Provision</a></td>
+<td>Service Insight &amp; Analysis</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#assure-service-information">Assure Service Information</a></td>
+<td>Service Directory</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#classify-service-information">Classify Service Information</a></td>
+<td>Service Directory</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#expose-mcp-server-interface">Expose MCP Server Interface</a></td>
+<td>Web &amp; AI Publishing Interface</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></td>
+<td>Service Publisher</td>
+<td>Interface</td>
+</tr>
+<tr>
+<td><a href="#gather-enquiry-input">Gather Enquiry Input</a></td>
+<td>Service Finder</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#gather-service-information">Gather Service Information</a></td>
+<td>Service Directory</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#interpret-enquiry">Interpret Enquiry</a></td>
+<td>Service Finder</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#manage-service-information">Manage Service Information</a></td>
+<td>Service Directory</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#manage-vocabularies">Manage Vocabularies</a></td>
+<td>Vocabulary Management</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#notify-vocabulary-changes">Notify Vocabulary Changes</a></td>
+<td>Vocabulary Management</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#present-service-results">Present Service Results</a></td>
+<td>Service Finder</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#produce-decision-support-insights">Produce Decision Support Insights</a></td>
+<td>Service Insight &amp; Analysis</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#provide-service-discovery">Provide Service Discovery</a></td>
+<td>Service Finder</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#provide-service-retrieval">Provide Service Retrieval</a></td>
+<td>Service Publisher</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#publish-directory-index-page">Publish Directory Index Page</a></td>
+<td>Web &amp; AI Publishing Interface</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#publish-service-landing-pages">Publish Service Landing Pages</a></td>
+<td>Web &amp; AI Publishing Interface</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#publish-structured-service-metadata">Publish Structured Service Metadata</a></td>
+<td>Web &amp; AI Publishing Interface</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#publish-vocabularies">Publish Vocabularies</a></td>
+<td>Vocabulary Management</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#reconcile-service-data">Reconcile Service Data</a></td>
+<td>Aggregator</td>
+<td>Activity</td>
+</tr>
+<tr>
+<td><a href="#retrieve-matching-services">Retrieve Matching Services</a></td>
+<td>Service Finder</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#retrieve-service-data">Retrieve Service Data</a></td>
+<td>Aggregator</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#stage-service-data">Stage Service Data</a></td>
+<td>Aggregator</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#store-service-data">Store Service Data</a></td>
+<td>Service Directory</td>
+<td>Digital</td>
+</tr>
+<tr>
+<td><a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></td>
+<td>Service Publisher</td>
+<td>Digital</td>
+</tr>
+</tbody>
+</table>
+<h3 id="participations">Participations</h3>
+<table>
+<thead>
+<tr>
+<th>Participation</th>
+<th>Role</th>
+<th>Capability</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#manages">manages</a></td>
+<td>Service Directory Curator</td>
+<td>Manage Service Information</td>
+<td>initiation</td>
+</tr>
+<tr>
+<td><a href="#manages-vocabularies">manages vocabularies</a></td>
+<td>Coordinator</td>
+<td>Manage Vocabularies</td>
+<td>initiation</td>
+</tr>
+<tr>
+<td><a href="#publishes-service-data-through">publishes service data through</a></td>
+<td>ORUK Publisher</td>
+<td>Provide Service Retrieval</td>
+<td>initiation</td>
+</tr>
+<tr>
+<td><a href="#reconciles">reconciles</a></td>
+<td>Aggregator</td>
+<td>Reconcile Service Data</td>
+<td>initiation</td>
+</tr>
+<tr>
+<td><a href="#supplies-service-information">supplies service information</a></td>
+<td>Service Provider</td>
+<td>Gather Service Information</td>
+<td>communication</td>
+</tr>
+<tr>
+<td><a href="#uses">uses</a></td>
+<td>Enquirer</td>
+<td>Provide Service Discovery</td>
+<td>initiation</td>
+</tr>
+<tr>
+<td><a href="#uses-insights">uses insights</a></td>
+<td>Commissioner</td>
+<td>Produce Decision Support Insights</td>
+<td>initiation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="systems-1">Systems</h2>
+<h3 id="aggregator">Aggregator</h3>
+<p>A system that retrieves service information from one or more ORUK-compliant publishers, stages that information, and reconciles it to produce a consistent, combined view across multiple sources.</p>
+<p>It supports activities such as deduplication, normalisation, and alignment to common classifications, but does not own the authoritative service records or define the original publication of those records.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#reconcile-service-data">Reconcile Service Data</a></li>
+<li><a href="#retrieve-service-data">Retrieve Service Data</a></li>
+<li><a href="#stage-service-data">Stage Service Data</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#reconciles">reconciles</a></li>
+</ul>
+<p><img src="./systems/69e77f642f9c85da4fb26bbd/image.svg" alt="Aggregator" /></p>
+<hr />
+<h3 id="service-directory">Service Directory</h3>
+<p>A system that holds and manages a curated set of service records, including their attributes, classifications, and relationships, as the authoritative source of service information for a defined scope (such as a place, organisation, or theme).</p>
+<p>It supports the creation, maintenance, assurance, and classification of service information. It may provide local or audience-specific publishing of that information, but does not define interoperable publication for reuse across multiple directories or systems.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#assure-service-information">Assure Service Information</a></li>
+<li><a href="#classify-service-information">Classify Service Information</a></li>
+<li><a href="#gather-service-information">Gather Service Information</a></li>
+<li><a href="#manage-service-information">Manage Service Information</a></li>
+<li><a href="#store-service-data">Store Service Data</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages">manages</a></li>
+<li><a href="#supplies-service-information">supplies service information</a></li>
+</ul>
+<p><img src="./systems/69933f19f751de507ccbb675/image.svg" alt="Service Directory" /></p>
+<hr />
+<h3 id="service-finder">Service Finder</h3>
+<p>A system that enables an enquirer to discover services by gathering inputs that may take the form of</p>
+<ul>
+<li>explicit structured search queries</li>
+<li>descriptions of a person’s situation and needs, interpreting those inputs as required</li>
+</ul>
+<p>… to then query one or more service sources, and present relevant results.</p>
+<p>An enquirer may be a person seeking services for themselves or a professional acting on behalf of another person. The system provides the interaction for service discovery, but does not own service records or define how those records are published.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#gather-enquiry-input">Gather Enquiry Input</a></li>
+<li><a href="#interpret-enquiry">Interpret Enquiry</a></li>
+<li><a href="#present-service-results">Present Service Results</a></li>
+<li><a href="#provide-service-discovery">Provide Service Discovery</a></li>
+<li><a href="#retrieve-matching-services">Retrieve Matching Services</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses">uses</a></li>
+</ul>
+<p><img src="./systems/69933103f751de507ccbb36f/image.svg" alt="Service Finder" /></p>
+<hr />
+<h3 id="service-insight--analysis">Service Insight &amp; Analysis</h3>
+<p>A system that analyses service information across one or more Service Directories, Publishers, or Aggregators to derive insights about service provision, coverage, demand, and gaps within a defined locality or scope.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#analyse-service-provision">Analyse Service Provision</a></li>
+<li><a href="#produce-decision-support-insights">Produce Decision Support Insights</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses-insights">uses insights</a></li>
+</ul>
+<p><img src="./systems/69f6129aea1f7a349306903c/image.svg" alt="Service Insight & Analysis" /></p>
+<hr />
+<h3 id="service-publisher">Service Publisher</h3>
+<p>A system that transforms service information into ORUK-compliant representations and exposes interoperable web methods for retrieving that information.</p>
+<p>It enables consistent, standardised publication of service data for reuse across multiple directories and systems. It may source service information from one or more Service Directories or other content stores, but does not own the authoritative service records.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></li>
+<li><a href="#provide-service-retrieval">Provide Service Retrieval</a></li>
+<li><a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#publishes-service-data-through">publishes service data through</a></li>
+</ul>
+<p><img src="./systems/698c94aef751de507ccac96b/image.svg" alt="Service Publisher" /></p>
+<hr />
+<h3 id="vocabulary-management">Vocabulary Management</h3>
+<p>A system that manages and publishes controlled vocabularies used to classify service information across multiple Service Directories.</p>
+<p>It supports version control, distribution, and change notification for vocabularies so that directories, publishers, finders, and aggregators can apply and interpret classifications consistently.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#manage-vocabularies">Manage Vocabularies</a></li>
+<li><a href="#notify-vocabulary-changes">Notify Vocabulary Changes</a></li>
+<li><a href="#publish-vocabularies">Publish Vocabularies</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages-vocabularies">manages vocabularies</a></li>
+</ul>
+<p><img src="./systems/69f60d92ea1f7a3493068a36/image.svg" alt="Vocabulary Management" /></p>
+<hr />
+<h3 id="web--ai-publishing-interface">Web &amp; AI Publishing Interface</h3>
+<p>A system that publishes service directory content as publicly accessible web resources, including directory index pages and service landing pages, designed for both human consumption and machine interpretation.</p>
+<p>It provides stable, crawlable representations of services, including structured data, to support discovery and reuse by search engines, applications, and AI systems. It may source content from one or more Service Publishers, but does not own the authoritative service records or define interoperable publication through ORUK interfaces.</p>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li><a href="#expose-mcp-server-interface">Expose MCP Server Interface</a></li>
+<li><a href="#publish-directory-index-page">Publish Directory Index Page</a></li>
+<li><a href="#publish-service-landing-pages">Publish Service Landing Pages</a></li>
+<li><a href="#publish-structured-service-metadata">Publish Structured Service Metadata</a></li>
+</ul>
+<p><img src="./systems/69e794c02f9c85da4fb273c2/image.svg" alt="Web & AI Publishing Interface" /></p>
+<h2 id="roles-1">Roles</h2>
+<h3 id="organisation-roles">Organisation Roles</h3>
+<h4 id="aggregator-1">Aggregator</h4>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation that retrieves service information from multiple ORUK Publishers and reconciles it to produce a combined view for reuse or further publication.</p>
+<p><em>Specialises: <a href="#oruk-publisher">ORUK Publisher</a></em></p>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#reconciles">reconciles</a></li>
+</ul>
+<p><img src="./roles/69e781e12f9c85da4fb26d35/image.svg" alt="Aggregator" /></p>
+<hr />
+<h4 id="coordinator">Coordinator</h4>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation that coordinates the alignment of standards, vocabularies, and practices across multiple Service Publishers and Service Directories to ensure that service information can be consistently published, discovered, and aggregated.</p>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages-vocabularies">manages vocabularies</a></li>
+</ul>
+<p><img src="./roles/69f60d2bea1f7a34930689b0/image.svg" alt="Coordinator" /></p>
+<hr />
+<h4 id="oruk-publisher">ORUK Publisher</h4>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation that makes service information available through ORUK-compliant interfaces for reuse by other directories and systems.</p>
+<p><strong>Specialised by:</strong></p>
+<ul>
+<li><a href="#aggregator">Aggregator</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#publishes-service-data-through">publishes service data through</a></li>
+</ul>
+<p><img src="./roles/698c9141f751de507ccac8fc/image.svg" alt="ORUK Publisher" /></p>
+<hr />
+<h4 id="service-directory-curator">Service Directory Curator</h4>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation responsible for managing the quality, completeness, and relevance of service records within a Service Directory.</p>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages">manages</a></li>
+</ul>
+<p><img src="./roles/69e786d52f9c85da4fb27127/image.svg" alt="Service Directory Curator" /></p>
+<hr />
+<h4 id="service-provider">Service Provider</h4>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation that delivers one or more services that may be described, classified, and included in a Service Directory.</p>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#supplies-service-information">supplies service information</a></li>
+</ul>
+<p><img src="./roles/698c91a4f751de507ccac90d/image.svg" alt="Service Provider" /></p>
+<h3 id="human-roles">Human Roles</h3>
+<h4 id="commissioner">Commissioner</h4>
+<p><strong>Type:</strong> human  </p>
+<p>A person who is responsible for planning, funding, or arranging services based on identified needs, priorities, and available provision.</p>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses-insights">uses insights</a></li>
+</ul>
+<p><img src="./roles/69f61433ea1f7a3493069228/image.svg" alt="Commissioner" /></p>
+<hr />
+<h4 id="enquirer">Enquirer</h4>
+<p><strong>Type:</strong> human  </p>
+<p>A person who seeks to discover services relevant to a set of needs, either for themselves or on behalf of another person.</p>
+<p><strong>Specialised by:</strong></p>
+<ul>
+<li><a href="#link-worker">Link Worker</a></li>
+<li><a href="#person-with-needs">Person with Needs</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses">uses</a></li>
+</ul>
+<p><img src="./roles/69ad6a49c3a89f06e19ff2aa/image.svg" alt="Enquirer" /></p>
+<hr />
+<h4 id="link-worker">Link Worker</h4>
+<p><strong>Type:</strong> human  </p>
+<p>A front-line professional who helps a person to identify needs and discover services that may be relevant to them.</p>
+<p><em>Specialises: <a href="#enquirer">Enquirer</a></em></p>
+<p><img src="./roles/698c901cf751de507ccac8e0/image.svg" alt="Link Worker" /></p>
+<hr />
+<h4 id="person-with-needs">Person with Needs</h4>
+<p><strong>Type:</strong> human  </p>
+<p>A person who seeks to discover services relevant to their own situation, circumstances, or needs.</p>
+<p><em>Specialises: <a href="#enquirer">Enquirer</a></em></p>
+<p><img src="./roles/698c909bf751de507ccac8ed/image.svg" alt="Person with Needs" /></p>
+<h2 id="capabilities-1">Capabilities</h2>
+<h3 id="analyse-service-provision">Analyse Service Provision</h3>
+<p><strong>System:</strong> <a href="#service-insight-analysis">Service Insight & Analysis</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Analyse service data to understand the distribution, types, and characteristics of services across a locality or domain.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#produce-decision-support-insights">Produce Decision Support Insights</a></li>
+</ul>
+<p><img src="./capabilities/69f6130cea1f7a34930690d9/image.svg" alt="Analyse Service Provision" /></p>
+<hr />
+<h3 id="assure-service-information">Assure Service Information</h3>
+<p><strong>System:</strong> <a href="#service-directory">Service Directory</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Verify and maintain the quality of service information, including its accuracy, completeness, timeliness, and suitability for publication.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#manage-service-information">Manage Service Information</a></li>
+</ul>
+<p><img src="./capabilities/69934310f751de507ccbb8e5/image.svg" alt="Assure Service Information" /></p>
+<hr />
+<h3 id="classify-service-information">Classify Service Information</h3>
+<p><strong>System:</strong> <a href="#service-directory">Service Directory</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Assign classifications, categories, or tags to service records to support consistent organisation, filtering, and discovery.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>can use</em> → <a href="#publish-vocabularies">Publish Vocabularies</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#manage-service-information">Manage Service Information</a></li>
+</ul>
+<p><img src="./capabilities/699343f5f751de507ccbb9c5/image.svg" alt="Classify Service Information" /></p>
+<hr />
+<h3 id="expose-mcp-server-interface">Expose MCP Server Interface</h3>
+<p><strong>System:</strong> <a href="#web-ai-publishing-interface">Web & AI Publishing Interface</a>  </p>
+<p>Provide a Model Context Protocol interface that allows authorised AI agents or applications to retrieve service information, directory metadata, and related structured resources in a controlled, machine-actionable form.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#publish-structured-service-metadata">Publish Structured Service Metadata</a></li>
+</ul>
+<p><img src="./capabilities/69f617f0ea1f7a34930695a5/image.svg" alt="Expose MCP Server Interface" /></p>
+<hr />
+<h3 id="expose-oruk-service-endpoints">Expose ORUK Service Endpoints</h3>
+<p><strong>System:</strong> <a href="#service-publisher">Service Publisher</a>  </p>
+<p><strong>Type:</strong> Interface  </p>
+<p>Provide standardised web methods for accessing service information, including retrieval of service collections and individual service records.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#provide-service-retrieval">Provide Service Retrieval</a></li>
+<li><a href="#retrieve-matching-services">Retrieve Matching Services</a></li>
+<li><a href="#retrieve-service-data">Retrieve Service Data</a></li>
+</ul>
+<p><img src="./capabilities/698c9579f751de507ccac9a5/image.svg" alt="Expose ORUK Service Endpoints" /></p>
+<hr />
+<h3 id="gather-enquiry-input">Gather Enquiry Input</h3>
+<p><strong>System:</strong> <a href="#service-finder">Service Finder</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Collect input from an enquirer describing their needs, which may be expressed as structured search criteria or as a description of a person’s situation.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#provide-service-discovery">Provide Service Discovery</a></li>
+</ul>
+<p><img src="./capabilities/6993397cf751de507ccbb4e9/image.svg" alt="Gather Enquiry Input" /></p>
+<hr />
+<h3 id="gather-service-information">Gather Service Information</h3>
+<p><strong>System:</strong> <a href="#service-directory">Service Directory</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Obtain service information from service providers or other sources through communication, submission, or import, for inclusion in the directory.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#manage-service-information">Manage Service Information</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#supplies-service-information">supplies service information</a></li>
+</ul>
+<p><img src="./capabilities/6993426cf751de507ccbb85d/image.svg" alt="Gather Service Information" /></p>
+<hr />
+<h3 id="interpret-enquiry">Interpret Enquiry</h3>
+<p><strong>System:</strong> <a href="#service-finder">Service Finder</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Interpret the enquirer’s input to identify relevant search criteria, classifications, or filters that can be used to match services.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#provide-service-discovery">Provide Service Discovery</a></li>
+</ul>
+<p><img src="./capabilities/69e7ae0b2f9c85da4fb285ba/image.svg" alt="Interpret Enquiry" /></p>
+<hr />
+<h3 id="manage-service-information">Manage Service Information</h3>
+<p><strong>System:</strong> <a href="#service-directory">Service Directory</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Create, update, and maintain service records as a coherent and curated set, ensuring that service information remains accurate, complete, and relevant for its defined scope.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#store-service-data">Store Service Data</a></li>
+<li><em>requires</em> → <a href="#gather-service-information">Gather Service Information</a></li>
+<li><em>requires</em> → <a href="#assure-service-information">Assure Service Information</a></li>
+<li><em>requires</em> → <a href="#classify-service-information">Classify Service Information</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages">manages</a></li>
+</ul>
+<p><img src="./capabilities/69933f72f751de507ccbb6ae/image.svg" alt="Manage Service Information" /></p>
+<hr />
+<h3 id="manage-vocabularies">Manage Vocabularies</h3>
+<p><strong>System:</strong> <a href="#vocabulary-management">Vocabulary Management</a>  </p>
+<p>Create, update, version, and retire controlled vocabularies used to classify service information.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#notify-vocabulary-changes">Notify Vocabulary Changes</a></li>
+<li><a href="#publish-vocabularies">Publish Vocabularies</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#manages-vocabularies">manages vocabularies</a></li>
+</ul>
+<p><img src="./capabilities/69f60ddcea1f7a3493068ac1/image.svg" alt="Manage Vocabularies" /></p>
+<hr />
+<h3 id="notify-vocabulary-changes">Notify Vocabulary Changes</h3>
+<p><strong>System:</strong> <a href="#vocabulary-management">Vocabulary Management</a>  </p>
+<p>Alert subscribing organisations and systems when vocabularies are created, changed, deprecated, or withdrawn.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#manage-vocabularies">Manage Vocabularies</a></li>
+</ul>
+<p><img src="./capabilities/69f60e6aea1f7a3493068be3/image.svg" alt="Notify Vocabulary Changes" /></p>
+<hr />
+<h3 id="present-service-results">Present Service Results</h3>
+<p><strong>System:</strong> <a href="#service-finder">Service Finder</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Present matching services to the enquirer in a clear and usable form to support understanding, comparison, and referral.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#provide-service-discovery">Provide Service Discovery</a></li>
+</ul>
+<p><img src="./capabilities/69933c72f751de507ccbb5fb/image.svg" alt="Present Service Results" /></p>
+<hr />
+<h3 id="produce-decision-support-insights">Produce Decision Support Insights</h3>
+<p><strong>System:</strong> <a href="#service-insight-analysis">Service Insight & Analysis</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Present insights in a form suitable for commissioners and planners, such as reports, dashboards, or data extracts.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#analyse-service-provision">Analyse Service Provision</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses-insights">uses insights</a></li>
+</ul>
+<p><img src="./capabilities/69f613abea1f7a349306917e/image.svg" alt="Produce Decision Support Insights" /></p>
+<hr />
+<h3 id="provide-service-discovery">Provide Service Discovery</h3>
+<p><strong>System:</strong> <a href="#service-finder">Service Finder</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Coordinate the end-to-end process of gathering an enquirer’s input, interpreting that input, retrieving matching services, and presenting results to support service discovery.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#gather-enquiry-input">Gather Enquiry Input</a></li>
+<li><em>requires</em> → <a href="#interpret-enquiry">Interpret Enquiry</a></li>
+<li><em>requires</em> → <a href="#retrieve-matching-services">Retrieve Matching Services</a></li>
+<li><em>requires</em> → <a href="#present-service-results">Present Service Results</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#uses">uses</a></li>
+</ul>
+<p><img src="./capabilities/6993318cf751de507ccbb395/image.svg" alt="Provide Service Discovery" /></p>
+<hr />
+<h3 id="provide-service-retrieval">Provide Service Retrieval</h3>
+<p><strong>System:</strong> <a href="#service-publisher">Service Publisher</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Respond to requests for service information by retrieving and returning ORUK-compliant representations based on the exposed endpoints.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#publishes-service-data-through">publishes service data through</a></li>
+</ul>
+<p><img src="./capabilities/69e784132f9c85da4fb26eef/image.svg" alt="Provide Service Retrieval" /></p>
+<hr />
+<h3 id="publish-directory-index-page">Publish Directory Index Page</h3>
+<p><strong>System:</strong> <a href="#web-ai-publishing-interface">Web & AI Publishing Interface</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Publish a publicly accessible entry point to the directory that presents directory-level information and supports discovery of the services it contains.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>can use</em> → <a href="#publish-structured-service-metadata">Publish Structured Service Metadata</a></li>
+</ul>
+<p><img src="./capabilities/69e78f482f9c85da4fb2731b/image.svg" alt="Publish Directory Index Page" /></p>
+<hr />
+<h3 id="publish-service-landing-pages">Publish Service Landing Pages</h3>
+<p><strong>System:</strong> <a href="#web-ai-publishing-interface">Web & AI Publishing Interface</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Publish publicly accessible pages for individual services that present service information in a stable, human-readable form suitable for linking, discovery, and referral.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#publish-structured-service-metadata">Publish Structured Service Metadata</a></li>
+<li><em>requires</em> → <a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><img src="./capabilities/69e78e8d2f9c85da4fb272a8/image.svg" alt="Publish Service Landing Pages" /></p>
+<hr />
+<h3 id="publish-structured-service-metadata">Publish Structured Service Metadata</h3>
+<p><strong>System:</strong> <a href="#web-ai-publishing-interface">Web & AI Publishing Interface</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Publish structured representations of directory and service information to support machine interpretation, indexing, and reuse by search engines, applications, and AI systems.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#expose-mcp-server-interface">Expose MCP Server Interface</a></li>
+<li><a href="#publish-directory-index-page">Publish Directory Index Page</a></li>
+<li><a href="#publish-service-landing-pages">Publish Service Landing Pages</a></li>
+</ul>
+<p><img src="./capabilities/69e7ab842f9c85da4fb28314/image.svg" alt="Publish Structured Service Metadata" /></p>
+<hr />
+<h3 id="publish-vocabularies">Publish Vocabularies</h3>
+<p><strong>System:</strong> <a href="#vocabulary-management">Vocabulary Management</a>  </p>
+<p>Make controlled vocabularies available to organisations and systems that need to classify, validate, search, aggregate, or interpret service information.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#manage-vocabularies">Manage Vocabularies</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#classify-service-information">Classify Service Information</a></li>
+<li><a href="#reconcile-service-data">Reconcile Service Data</a></li>
+</ul>
+<p><img src="./capabilities/69f60e24ea1f7a3493068b50/image.svg" alt="Publish Vocabularies" /></p>
+<hr />
+<h3 id="reconcile-service-data">Reconcile Service Data</h3>
+<p><strong>System:</strong> <a href="#aggregator">Aggregator</a>  </p>
+<p><strong>Type:</strong> Activity  </p>
+<p>Combine and harmonise service data from multiple sources by deduplicating records, resolving inconsistencies, and aligning classifications to produce a consistent view.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#stage-service-data">Stage Service Data</a></li>
+<li><em>can use</em> → <a href="#publish-vocabularies">Publish Vocabularies</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="#reconciles">reconciles</a></li>
+</ul>
+<p><img src="./capabilities/69e77fd92f9c85da4fb26c12/image.svg" alt="Reconcile Service Data" /></p>
+<hr />
+<h3 id="retrieve-matching-services">Retrieve Matching Services</h3>
+<p><strong>System:</strong> <a href="#service-finder">Service Finder</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Query one or more service sources to retrieve services that match the interpreted enquiry.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>calls</em> → <a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#provide-service-discovery">Provide Service Discovery</a></li>
+</ul>
+<p><img src="./capabilities/69933aeff751de507ccbb56b/image.svg" alt="Retrieve Matching Services" /></p>
+<hr />
+<h3 id="retrieve-service-data">Retrieve Service Data</h3>
+<p><strong>System:</strong> <a href="#aggregator">Aggregator</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Retrieve service information from one or more ORUK-compliant publishers using standard interfaces.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>calls</em> → <a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#stage-service-data">Stage Service Data</a></li>
+</ul>
+<p><img src="./capabilities/69e7a9be2f9c85da4fb27f14/image.svg" alt="Retrieve Service Data" /></p>
+<hr />
+<h3 id="stage-service-data">Stage Service Data</h3>
+<p><strong>System:</strong> <a href="#aggregator">Aggregator</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Store retrieved service data in a controlled environment to support processing, reconciliation, and reuse.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>requires</em> → <a href="#retrieve-service-data">Retrieve Service Data</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#reconcile-service-data">Reconcile Service Data</a></li>
+<li><a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><img src="./capabilities/69e780a72f9c85da4fb26c74/image.svg" alt="Stage Service Data" /></p>
+<hr />
+<h3 id="store-service-data">Store Service Data</h3>
+<p><strong>System:</strong> <a href="#service-directory">Service Directory</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Persist service records, including their attributes, classifications, and relationships, in a structured form that supports retrieval, update, and reuse.</p>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#manage-service-information">Manage Service Information</a></li>
+<li><a href="#transform-service-data-to-oruk">Transform Service Data to ORUK</a></li>
+</ul>
+<p><img src="./capabilities/69933fb4f751de507ccbb6ea/image.svg" alt="Store Service Data" /></p>
+<hr />
+<h3 id="transform-service-data-to-oruk">Transform Service Data to ORUK</h3>
+<p><strong>System:</strong> <a href="#service-publisher">Service Publisher</a>  </p>
+<p><strong>Type:</strong> Digital  </p>
+<p>Transform service information from one or more source systems into ORUK-compliant representations suitable for interoperable publication.</p>
+<p><strong>Dependencies:</strong></p>
+<ul>
+<li><em>can use</em> → <a href="#store-service-data">Store Service Data</a></li>
+<li><em>can use</em> → <a href="#stage-service-data">Stage Service Data</a></li>
+</ul>
+<p><strong>Depended on by:</strong></p>
+<ul>
+<li><a href="#analyse-service-provision">Analyse Service Provision</a></li>
+<li><a href="#expose-oruk-service-endpoints">Expose ORUK Service Endpoints</a></li>
+<li><a href="#publish-service-landing-pages">Publish Service Landing Pages</a></li>
+</ul>
+<p><img src="./capabilities/698c93a2f751de507ccac936/image.svg" alt="Transform Service Data to ORUK" /></p>
+<h2 id="participations-1">Participations</h2>
+<h3 id="manages">manages</h3>
+<p><strong>Role:</strong> <a href="#service-directory-curator">Service Directory Curator</a><br />
+<strong>Capability:</strong> <a href="#manage-service-information">Manage Service Information</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/69e787262f9c85da4fb27198/image.svg" alt="manages" /></p>
+<hr />
+<h3 id="manages-vocabularies">manages vocabularies</h3>
+<p><strong>Role:</strong> <a href="#coordinator">Coordinator</a><br />
+<strong>Capability:</strong> <a href="#manage-vocabularies">Manage Vocabularies</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/69f60fb3ea1f7a3493068e4b/image.svg" alt="manages vocabularies" /></p>
+<hr />
+<h3 id="publishes-service-data-through">publishes service data through</h3>
+<p><strong>Role:</strong> <a href="#oruk-publisher">ORUK Publisher</a><br />
+<strong>Capability:</strong> <a href="#provide-service-retrieval">Provide Service Retrieval</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/698c93d8f751de507ccac952/image.svg" alt="publishes service data through" /></p>
+<hr />
+<h3 id="reconciles">reconciles</h3>
+<p><strong>Role:</strong> <a href="#aggregator">Aggregator</a><br />
+<strong>Capability:</strong> <a href="#reconcile-service-data">Reconcile Service Data</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/69e782432f9c85da4fb26da7/image.svg" alt="reconciles" /></p>
+<hr />
+<h3 id="supplies-service-information">supplies service information</h3>
+<p><strong>Role:</strong> <a href="#service-provider">Service Provider</a><br />
+<strong>Capability:</strong> <a href="#gather-service-information">Gather Service Information</a><br />
+<strong>Type:</strong> communication  </p>
+<p><img src="./participations/6993436df751de507ccbb97a/image.svg" alt="supplies service information" /></p>
+<hr />
+<h3 id="uses">uses</h3>
+<p><strong>Role:</strong> <a href="#enquirer">Enquirer</a><br />
+<strong>Capability:</strong> <a href="#provide-service-discovery">Provide Service Discovery</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/699339e4f751de507ccbb53e/image.svg" alt="uses" /></p>
+<hr />
+<h3 id="uses-insights">uses insights</h3>
+<p><strong>Role:</strong> <a href="#commissioner">Commissioner</a><br />
+<strong>Capability:</strong> <a href="#produce-decision-support-insights">Produce Decision Support Insights</a><br />
+<strong>Type:</strong> initiation  </p>
+<p><img src="./participations/69f61471ea1f7a34930692cf/image.svg" alt="uses insights" /></p>
+  </main>
+</body>
+</html>

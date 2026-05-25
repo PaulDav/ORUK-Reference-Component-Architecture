@@ -1,0 +1,61 @@
+{
+    "name": "Manage Service Information",
+    "type": "Activity",
+    "status": "in use",
+    "idSystem": "69933f19f751de507ccbb675",
+    "_id": "69933f72f751de507ccbb6ae",
+    "createdAt": "2026-02-16T16:01:54.380Z",
+    "updatedAt": "2026-04-21T16:36:26.199Z",
+    "Dependencies": [
+        {
+            "idCapability": "69933fb4f751de507ccbb6ea",
+            "type": "requires",
+            "_id": "69933fe8f751de507ccbb727"
+        },
+        {
+            "idCapability": "6993426cf751de507ccbb85d",
+            "type": "requires",
+            "_id": "699342b6f751de507ccbb89f"
+        },
+        {
+            "idCapability": "69934310f751de507ccbb8e5",
+            "type": "requires",
+            "_id": "6993432bf751de507ccbb92e"
+        },
+        {
+            "idCapability": "699343f5f751de507ccbb9c5",
+            "type": "requires",
+            "_id": "69934442f751de507ccbba15"
+        }
+    ],
+    "description": "Create, update, and maintain service records as a coherent and curated set, ensuring that service information remains accurate, complete, and relevant for its defined scope.",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

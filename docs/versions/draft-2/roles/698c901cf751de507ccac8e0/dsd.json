@@ -1,0 +1,39 @@
+{
+    "name": "Link Worker",
+    "description": "A front-line professional who helps a person to identify needs and discover services that may be relevant to them.",
+    "status": "in use",
+    "type": "human",
+    "_id": "698c901cf751de507ccac8e0",
+    "createdAt": "2026-02-11T14:20:12.416Z",
+    "updatedAt": "2026-04-22T13:17:17.154Z",
+    "idSpecialises": "69ad6a49c3a89f06e19ff2aa",
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

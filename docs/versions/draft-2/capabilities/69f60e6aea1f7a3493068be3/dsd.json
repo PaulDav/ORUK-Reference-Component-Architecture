@@ -1,0 +1,45 @@
+{
+    "name": "Notify Vocabulary Changes",
+    "description": "Alert subscribing organisations and systems when vocabularies are created, changed, deprecated, or withdrawn.",
+    "status": "in use",
+    "idSystem": "69f60d92ea1f7a3493068a36",
+    "_id": "69f60e6aea1f7a3493068be3",
+    "createdAt": "2026-05-02T14:47:06.834Z",
+    "updatedAt": "2026-05-02T14:50:03.018Z",
+    "Dependencies": [
+        {
+            "idCapability": "69f60ddcea1f7a3493068ac1",
+            "type": "requires",
+            "_id": "69f60f1bea1f7a3493068d14"
+        }
+    ],
+    "Solution": {
+        "_id": "698c8f80f751de507ccac8d6",
+        "name": "ORUK Component Architecture",
+        "idUser": 5,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2026-02-11T14:17:36.129Z",
+        "updatedAt": "2026-05-02T15:27:44.092Z",
+        "__v": 0,
+        "id": "698c8f80f751de507ccac8d6",
+        "Owner": {
+            "id": 5,
+            "username": "istanduk",
+            "organisation": "iStandUK",
+            "uriOrganisation": "http://id.istanduk.org/organisations/istanduk"
+        },
+        "Version": {
+            "_id": "69f733d6ea1f7a3493069609",
+            "idAbout": "698c8f80f751de507ccac8d6",
+            "name": "draft 2",
+            "description": "For presentation to GMCA for ORUK Pilots.",
+            "type": "solution",
+            "idUser": 5,
+            "seq": 61,
+            "createdAt": "2026-05-03T11:39:02.095Z",
+            "updatedAt": "2026-05-03T11:39:02.095Z",
+            "__v": 0
+        }
+    }
+}

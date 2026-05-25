@@ -1,0 +1,41 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_69e794c02f9c85da4fb273c2 {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Web &#38; AI Publishing Interface";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_69e794c02f9c85da4fb273c2";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_69e78f482f9c85da4fb2731b
+                                    
+                            capability_69e7ab842f9c85da4fb28314
+                                    
+                        }
+                    
+            capability_69e78f482f9c85da4fb2731b [ label="Publish Directory Index Page", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e78f482f9c85da4fb2731b"]; 
+            capability_69e7ab842f9c85da4fb28314 [ label="Publish Structured Service Metadata", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_69e7ab842f9c85da4fb28314"]; 
+                    }
+                    
+        }            
+        
+        capability_69e78f482f9c85da4fb2731b -> capability_69e7ab842f9c85da4fb28314 [style="dashed" taillabel="can use\l" color=blue constraint=false];
+        capability_69e7ab842f9c85da4fb28314 -> capability_69e78f482f9c85da4fb2731b [style="invis"  weight=100];}
+        

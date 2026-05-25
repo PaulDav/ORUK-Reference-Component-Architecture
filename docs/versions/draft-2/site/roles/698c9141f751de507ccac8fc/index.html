@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORUK Publisher</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav aria-label="Breadcrumb" id="breadcrumb" hidden></nav>
+  <main class="page-content" id="main-content">
+    <h1 id="oruk-publisher">ORUK Publisher</h1>
+<p><strong>Type:</strong> organisation  </p>
+<p>An organisation that makes service information available through ORUK-compliant interfaces for reuse by other directories and systems.</p>
+<p><strong>Specialised by:</strong></p>
+<ul>
+<li><a href="../../roles/69e781e12f9c85da4fb26d35/index.html">Aggregator</a></li>
+</ul>
+<p><strong>Participations:</strong></p>
+<ul>
+<li><a href="../../participations/698c93d8f751de507ccac952/index.html">publishes service data through</a></li>
+</ul>
+<p><img src="../../roles/698c9141f751de507ccac8fc/image.svg" alt="ORUK Publisher" /></p>
+  </main>
+  <script>(function(){
+  var K='dsd_trail',pid="roles/698c9141f751de507ccac8fc",ptitle="ORUK Publisher",phref="roles/698c9141f751de507ccac8fc/index.html";
+  var rootPfx="../../";
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var nav=document.getElementById('breadcrumb');
+  var trail=[];
+  try{trail=JSON.parse(sessionStorage.getItem(K)||'[]');}catch(e){}
+  var idx=-1;
+  for(var i=0;i<trail.length;i++){if(trail[i].id===pid){idx=i;break;}}
+  if(idx>=0){trail=trail.slice(0,idx+1);}
+  else{trail.push({id:pid,href:phref,title:ptitle});}
+  sessionStorage.setItem(K,JSON.stringify(trail));
+  if(!nav)return;
+  var ht="ORUK Component Architecture";
+  var c='<ol><li><a href="'+rootPfx+'index.html">'+h(ht)+'</a></li>';
+  for(var j=0;j<trail.length-1;j++){c+='<li><a href="'+rootPfx+h(trail[j].href)+'">'+h(trail[j].title)+'</a></li>';}
+  c+='<li><span aria-current="page">'+h(ptitle)+'</span></li></ol>';
+  nav.innerHTML=c;
+  nav.removeAttribute('hidden');
+})();</script>
+</body>
+</html>

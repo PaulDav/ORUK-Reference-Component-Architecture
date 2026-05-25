@@ -1,0 +1,42 @@
+digraph  { 
+        rankdir=LR;
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8 ];
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7];
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5];
+        
+    
+        
+        subgraph cluster_698c8f80f751de507ccac8d6 {
+            style=filled;
+            color=grey92;
+            label = "ORUK Component Architecture";
+            fontname="Arial";
+            fontsize=7;
+        
+                    subgraph cluster_system_698c94aef751de507ccac96b {
+                        style=filled;
+                        color=darkolivegreen3;
+                        label = "Service Publisher";
+                        fontname="Arial";
+                        fontsize=7;
+                        URL="system_698c94aef751de507ccac96b";
+                    
+                        {
+                            rank=same;
+                    
+                            capability_698c9579f751de507ccac9a5
+                                    
+                            capability_698c93a2f751de507ccac936
+                                    
+                        }
+                    
+            capability_698c9579f751de507ccac9a5 [shape=none, image="interface.png", labelloc=b, label="Expose ORUK Service Endpoints", fontname=Arial, fontsize=7, URL="capability_698c9579f751de507ccac9a5" ];
+            
+            capability_698c93a2f751de507ccac936 [ label="Transform Service Data to ORUK", shape=oval, height=0.5, width=2, style="filled,rounded", fillcolor="wheat", URL="capability_698c93a2f751de507ccac936"]; 
+                    }
+                    
+        }            
+        
+        capability_698c9579f751de507ccac9a5 -> capability_698c93a2f751de507ccac936 [style="dashed" taillabel="requires\l" color=blue constraint=false];
+        capability_698c93a2f751de507ccac936 -> capability_698c9579f751de507ccac9a5 [style="invis"  weight=100];}
+        
